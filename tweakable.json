@@ -1,0 +1,21 @@
+{
+  "slug": "tweakable-learning-game",
+  "targetKit": {
+    "slug": "tweakable-desktop",
+    "majorVersion": "1"
+  },
+  "name": "Tweak Quest",
+  "shortName": "Tweak Quest",
+  "description": "Little game to learn Tweakable",
+  "version": "1.0.209",
+  "icon": "assets/taskbar-icon.png",
+  "build": {
+    "command": "npm run build"
+  },
+  "server": {
+    "entry": "build/index.js"
+  },
+  "dev": {
+    "command": "vite dev"
+  }
+}

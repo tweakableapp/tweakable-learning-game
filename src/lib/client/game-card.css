@@ -1,0 +1,95 @@
+/*
+ * game-card.css - the look of the game's cards over the game (RoomDoneCard,
+ * ChangedGameCard, ToBeContinuedCard): a dimmed backdrop, a cream card with a
+ * thick dark outline, a badge, a big title and a chunky green button. Each
+ * card imports it, and keeps in its own <style> only what is its own (a badge
+ * color, its width, its texts). Markup: a `.game-card-backdrop` (the dialog)
+ * holding a `.game-card`, with `.game-card-badge`, an <h2>, and a
+ * `.game-card-actions` row of `.game-card-play` / `.game-card-secondary`
+ * buttons.
+ */
+
+.game-card-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  padding: 16px;
+  overflow: auto;
+  background: rgba(18, 30, 46, 0.45);
+  animation: game-card-in 0.25s ease-out;
+}
+@keyframes game-card-in {
+  from {
+    opacity: 0;
+  }
+}
+.game-card {
+  margin: auto;
+  width: min(460px, 100%);
+  padding: 18px 22px 18px;
+  color: #2b2233;
+  background: #fff8ee;
+  border: 4px solid #2b2233;
+  border-radius: 18px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+}
+.game-card-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #86de5c;
+  border: 2px solid #2b2233;
+  border-radius: 999px;
+}
+.game-card h2 {
+  margin: 10px 0 0;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 900;
+}
+
+/* The card's buttons: the main one (green), and a quieter one beside it. */
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.game-card-play,
+.game-card-secondary {
+  padding: 9px 24px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  color: #2b2233;
+  border: 3px solid #2b2233;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.game-card-play {
+  background: #86de5c;
+  box-shadow: 0 4px 0 #2b2233;
+}
+.game-card-play:hover {
+  background: #9be874;
+}
+.game-card-play:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2b2233;
+}
+.game-card-secondary {
+  background: #fff8ee;
+}
+.game-card-secondary:hover {
+  background: #f3e9db;
+}
+.game-card-play:focus-visible,
+.game-card-secondary:focus-visible {
+  outline: 3px solid #3a6ff0;
+  outline-offset: 2px;
+}

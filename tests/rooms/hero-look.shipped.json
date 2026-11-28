@@ -1,0 +1,32 @@
+{
+  "rows": [
+    "................",
+    ".....aaaaaa.....",
+    "....abbcccba....",
+    "...abccccccca...",
+    "..abbcdddddca...",
+    "..abccddadada...",
+    "..abccddadada...",
+    "..abcbddddeda...",
+    "..abcbbffffga..h",
+    "..abihhibbbbbbbh",
+    "..aahhahiffga...",
+    "...aiiiiiafga...",
+    "....agggggga....",
+    "....aga..aga....",
+    "....aaa..aaa....",
+    "................"
+  ],
+  "colors": [
+    "#2b2233",
+    "#7f4e25",
+    "#b5733a",
+    "#ffd3b0",
+    "#ff4f6d",
+    "#ff6fae",
+    "#c9437f",
+    "#ffd23f",
+    "#e0a414"
+  ],
+  "trail": []
+}

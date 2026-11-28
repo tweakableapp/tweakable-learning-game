@@ -1,0 +1,71 @@
+//==============================================================================
+// Unit test for the hero's name read from the app's instructions (heroName.ts):
+// the "Hero name:" line of AGENTS.md, however the Assistant wrote it - and the
+// shipped AGENTS.md, which holds no name yet.
+//==============================================================================
+
+import { afterAll, describe, expect, it } from 'vitest';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { HERO_NAME_MAX, parseHeroName, readHeroName } from './heroName';
+
+const tmpDirs: string[] = [];
+afterAll(() => {
+  for (const dir of tmpDirs) rmSync(dir, { recursive: true, force: true });
+});
+
+describe('parseHeroName', () => {
+  it('reads the name on the "Hero name:" line', () => {
+    expect(parseHeroName('THE PLAYER\n\nHero name: Dottie\n')).toBe('Dottie');
+  });
+
+  it('reads it however the line is written', () => {
+    expect(parseHeroName('- **Hero name:** Dottie')).toBe('Dottie');
+    expect(parseHeroName("* Hero's name: “Dottie”.")).toBe('Dottie');
+    expect(parseHeroName('Hero name = `Dottie the Great`')).toBe('Dottie the Great');
+    expect(parseHeroName('- hero name:   Dottie  ')).toBe('Dottie');
+    expect(parseHeroName('- Nom de l’héroïne : Zoé')).toBe('Zoé');
+    expect(parseHeroName('- Nom du héros : Léo')).toBe('Léo');
+  });
+
+  it('has no name before the player gives one', () => {
+    expect(parseHeroName('- Hero name: (none yet)')).toBeNull();
+    expect(parseHeroName('- Hero name:')).toBeNull();
+    expect(parseHeroName('- Hero name: none')).toBeNull();
+    expect(parseHeroName('# App instructions\n\nNothing about the hero.')).toBeNull();
+  });
+
+  it('cuts a long name', () => {
+    const name = parseHeroName(`- Hero name: ${'A'.repeat(50)}`);
+    expect(name).toHaveLength(HERO_NAME_MAX);
+  });
+
+  it('keeps the name as text (the page shows it as text, never as markup)', () => {
+    expect(parseHeroName('- Hero name: <b>Dottie</b>')).toBe('<b>Dottie</b>');
+  });
+});
+
+describe('readHeroName', () => {
+  it('reads AGENTS.md in the app folder (TWEAKABLE_APP_DIR)', () => {
+    const before = process.env.TWEAKABLE_APP_DIR;
+    const dir = mkdtempSync(join(tmpdir(), 'tweakable-app-unit-'));
+    tmpDirs.push(dir);
+    process.env.TWEAKABLE_APP_DIR = dir;
+    try {
+      expect(readHeroName()).toBeNull();
+      writeFileSync(join(dir, 'AGENTS.md'), 'THE PLAYER\n\nHero name: Dottie\n');
+      expect(readHeroName()).toBe('Dottie');
+    } finally {
+      if (before === undefined) delete process.env.TWEAKABLE_APP_DIR;
+      else process.env.TWEAKABLE_APP_DIR = before;
+    }
+  });
+
+  it('as shipped, AGENTS.md has the line - and no name yet', () => {
+    const shipped = readFileSync(new URL('../../../AGENTS.md', import.meta.url), 'utf8');
+    expect(shipped).toMatch(/^Hero name: \(none yet\)$/m);
+    expect(parseHeroName(shipped)).toBeNull();
+  });
+});
