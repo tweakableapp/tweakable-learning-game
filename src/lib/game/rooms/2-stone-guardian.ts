@@ -75,11 +75,15 @@ export const stoneGuardian: Room = {
       icon: 'assistant',
       check: 'asked',
       action: 'ask',
+      note: {
+        en: 'The Assistant needs some time to make a change. The more complex the request, the longer it takes: a minute or so for a small change like this one, several minutes for a big one.',
+        fr: 'L’Assistant a besoin d’un peu de temps pour faire une modification. Plus la demande est complexe, plus c’est long : une minute environ pour une petite modification comme celle-ci, plusieurs minutes pour une grosse.',
+      },
     },
     {
       text: {
-        en: 'Look at what changed: the Assistant shows you its change before anything is kept.',
-        fr: 'Regardez ce qui a changé : l’Assistant vous montre sa modification avant que rien ne soit gardé.',
+        en: 'Look at the files that changed: the Assistant shows you its change before anything is kept. The room itself changes only once you apply it.',
+        fr: 'Regardez les fichiers modifiés : l’Assistant vous montre sa modification avant que rien ne soit gardé. La salle ne change qu’une fois la modification appliquée.',
       },
       check: 'review',
       action: 'review',

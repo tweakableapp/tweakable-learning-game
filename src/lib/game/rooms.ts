@@ -451,6 +451,11 @@ export interface GuideStep {
    */
   optional?: boolean;
   /**
+   * An important note under the step and its buttons, in a framed box (room 2:
+   * a change takes time, more for a complex request).
+   */
+  note?: Text;
+  /**
    * A step whose buttons stay once it is ticked (the finale's requests): the
    * player may ask again and again.
    */

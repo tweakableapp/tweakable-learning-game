@@ -1,6 +1,6 @@
 {
   "name": "tweakable-learning-game",
-  "version": "1.0.209",
+  "version": "1.0.212",
   "private": true,
   "type": "module",
   "description": "Tweak Quest, a Tweakable app: a small 2D game the player finishes by asking the Tweakable Assistant to change it. A full-stack SvelteKit (adapter-node) app with its own Node backend + SQLite database (data.db) and its own Electron main process (electron/main.cjs), spawned and supervised by the Tweakable core.",

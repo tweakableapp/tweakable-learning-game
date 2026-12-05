@@ -189,6 +189,10 @@ describe('the room guide', () => {
       for (const step of room.steps ?? []) {
         expect(step.text.en.trim()).not.toBe('');
         expect(step.text.fr.trim()).not.toBe('');
+        if (step.note) {
+          expect(step.note.en.trim()).not.toBe('');
+          expect(step.note.fr.trim()).not.toBe('');
+        }
         if (step.check) {
           expect(Object.keys(NEEDS)).toContain(step.check);
           expect(NEEDS[step.check](room), `${step.check}: nothing in the room for it`).toBe(true);

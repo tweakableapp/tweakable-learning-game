@@ -571,6 +571,12 @@
                     </button>
                   {/if}
                 {/if}
+                {#if step.note}
+                  <span class="note">
+                    <span class="note-label">{context.t('Important', 'Important')}</span>
+                    <RichText text={t(step.note)} />
+                  </span>
+                {/if}
                 <!-- After the step's own buttons: the player does them, then ticks. -->
                 {#if !isDone(i) && !step.check}
                   <button class="tick" type="button" onclick={() => (ticked = [...ticked, i])}>
@@ -1085,6 +1091,28 @@
   .what .said {
     display: block;
     margin-top: 4px;
+  }
+  /*
+   * A step's important note: a lighter take on the "What you learn here" box -
+   * a thin frame, its label in bold capitals above the text.
+   */
+  .note {
+    display: block;
+    margin-top: 8px;
+    padding: 6px 10px 8px;
+    font-size: 14px;
+    line-height: 1.35;
+    background: #fff3c4;
+    border: 2px solid #2b2233;
+    border-radius: 10px;
+  }
+  .note-label {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .chip {
     display: inline-flex;
