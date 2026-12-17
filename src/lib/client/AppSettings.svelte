@@ -163,9 +163,8 @@
   async function setZoomControl(next: boolean) {
     zoomControl = next;
     await tw()?.win?.setZoomControl?.(next);
-    // Every zoom cluster (the titlebar's, the board's -
-    // appearancePrefs.svelte.ts) listens for this to show/hide live, without a
-    // reload.
+    // The titlebar's zoom cluster (appearancePrefs.svelte.ts) listens for this
+    // to show/hide live, without a reload.
     window.dispatchEvent(new CustomEvent(ZOOM_CONTROL_EVENT, { detail: next }));
   }
 
@@ -462,8 +461,8 @@
                     >
                     <span class="a-help"
                       >{context.t(
-                        'Show the zoom buttons (- / % / +) in the title bar and on the board. When hidden, you can still zoom with Ctrl/Cmd + mouse wheel.',
-                        'Afficher les boutons de zoom (- / % / +) dans la barre de titre et sur le tableau. Une fois masqués, vous pouvez toujours zoomer avec Ctrl/Cmd + molette.',
+                        'Show the zoom buttons (- / % / +) in the title bar: they zoom the whole game window. When hidden, you can still zoom with Ctrl/Cmd + mouse wheel.',
+                        'Afficher les boutons de zoom (- / % / +) dans la barre de titre : ils zooment toute la fenêtre du jeu. Une fois masqués, vous pouvez toujours zoomer avec Ctrl/Cmd + molette.',
                       )}</span
                     >
                   </div>
