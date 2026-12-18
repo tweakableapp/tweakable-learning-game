@@ -2,12 +2,13 @@
   "slug": "tweakable-learning-game",
   "targetKit": {
     "slug": "tweakable-desktop",
-    "majorVersion": "1"
+    "majorVersion": "1",
+    "minVersion": "1.7"
   },
   "name": "Tweak Quest",
   "shortName": "Tweak Quest",
   "description": "Little game to learn Tweakable",
-  "version": "1.0.215",
+  "version": "1.0.217",
   "icon": "assets/taskbar-icon.png",
   "build": {
     "command": "npm run build"

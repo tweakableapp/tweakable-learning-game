@@ -3,11 +3,13 @@
 // it: the "Hero name:" line of the app's instructions (AGENTS.md, section "The
 // player"). Room 14's sound engineer announces the hero by it.
 //
-// AGENTS.md is read in the app folder (TWEAKABLE_APP_DIR, set by the core - the
-// folder the Assistant edits and the Assistant's Settings > Instructions save
-// to), else the working directory (a run without the core starts the server
-// from the app folder). It is read again at every call: the player (or the
-// Assistant) may change it at any moment, with no reload.
+// AGENTS.md is read in the app folder - the folder the Assistant edits and the
+// Assistant's Settings > Instructions save to: TWEAKABLE_APP_SOURCE_DIR, set by
+// Tweakable 1.7 and later (TWEAKABLE_APP_DIR is then the data folder, kept
+// apart); TWEAKABLE_APP_DIR on an older core (the app folder then); else the
+// working directory (a run without the core starts the server from the app
+// folder). It is read again at every call: the player (or the Assistant) may
+// change it at any moment, with no reload.
 //==============================================================================
 
 import { readFileSync } from 'node:fs';
@@ -22,7 +24,7 @@ export const HERO_NAME_MAX = 20;
  * The app folder: where AGENTS.md is.
  */
 function appDir(): string {
-  return process.env.TWEAKABLE_APP_DIR || process.cwd();
+  return process.env.TWEAKABLE_APP_SOURCE_DIR || process.env.TWEAKABLE_APP_DIR || process.cwd();
 }
 
 /**

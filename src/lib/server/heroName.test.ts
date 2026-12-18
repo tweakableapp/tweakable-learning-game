@@ -48,8 +48,30 @@ describe('parseHeroName', () => {
 });
 
 describe('readHeroName', () => {
-  it('reads AGENTS.md in the app folder (TWEAKABLE_APP_DIR)', () => {
+  it('reads AGENTS.md in the app folder (TWEAKABLE_APP_SOURCE_DIR), never in the data folder', () => {
+    const before = [process.env.TWEAKABLE_APP_SOURCE_DIR, process.env.TWEAKABLE_APP_DIR];
+    const appFolder = mkdtempSync(join(tmpdir(), 'tweakable-app-unit-'));
+    const dataFolder = mkdtempSync(join(tmpdir(), 'tweakable-data-unit-'));
+    tmpDirs.push(appFolder, dataFolder);
+    process.env.TWEAKABLE_APP_SOURCE_DIR = appFolder;
+    process.env.TWEAKABLE_APP_DIR = dataFolder;
+    try {
+      writeFileSync(join(dataFolder, 'AGENTS.md'), 'Hero name: Planted\n');
+      expect(readHeroName()).toBeNull();
+      writeFileSync(join(appFolder, 'AGENTS.md'), 'THE PLAYER\n\nHero name: Dottie\n');
+      expect(readHeroName()).toBe('Dottie');
+    } finally {
+      if (before[0] === undefined) delete process.env.TWEAKABLE_APP_SOURCE_DIR;
+      else process.env.TWEAKABLE_APP_SOURCE_DIR = before[0];
+      if (before[1] === undefined) delete process.env.TWEAKABLE_APP_DIR;
+      else process.env.TWEAKABLE_APP_DIR = before[1];
+    }
+  });
+
+  it('on a core before 1.7 (no TWEAKABLE_APP_SOURCE_DIR): AGENTS.md in TWEAKABLE_APP_DIR', () => {
     const before = process.env.TWEAKABLE_APP_DIR;
+    const beforeSource = process.env.TWEAKABLE_APP_SOURCE_DIR;
+    delete process.env.TWEAKABLE_APP_SOURCE_DIR;
     const dir = mkdtempSync(join(tmpdir(), 'tweakable-app-unit-'));
     tmpDirs.push(dir);
     process.env.TWEAKABLE_APP_DIR = dir;
@@ -60,6 +82,7 @@ describe('readHeroName', () => {
     } finally {
       if (before === undefined) delete process.env.TWEAKABLE_APP_DIR;
       else process.env.TWEAKABLE_APP_DIR = before;
+      if (beforeSource !== undefined) process.env.TWEAKABLE_APP_SOURCE_DIR = beforeSource;
     }
   });
 
