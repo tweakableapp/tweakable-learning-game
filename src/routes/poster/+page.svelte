@@ -38,7 +38,13 @@
   <PosterArt />
   {#if jammed}
     <span class="out-of-order" role="status">
-      {context.t('Out of order!', 'Hors service !')}
+      {context.t(
+        'Out of order!',
+        'Hors service !',
+        'Außer Betrieb!',
+        '¡Fuera de servicio!',
+        '故障中！',
+      )}
     </span>
   {/if}
 </main>

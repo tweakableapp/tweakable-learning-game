@@ -68,16 +68,33 @@
   onkeydown={onKeyDown}
 >
   <div class="game-card">
-    <h2 id="to-be-continued-title">{context.t('To be continued...', 'À suivre...')}</h2>
+    <h2 id="to-be-continued-title">
+      {context.t(
+        'To be continued...',
+        'À suivre...',
+        'Fortsetzung folgt...',
+        'Continuará...',
+        'つづく...',
+      )}
+    </h2>
     <p>
       {context.t(
         'The Spaggs’ big show is still being set up: the game ends here for now. Every room stays open - pick one with the Rooms button.',
         'Le grand concert des Spaggs se prépare encore : le jeu s’arrête ici pour l’instant. Toutes les salles restent ouvertes - choisissez-en une avec le bouton Salles.',
+        'Die große Show von The Spaggs wird noch aufgebaut: Das Spiel endet vorerst hier. Jeder Raum bleibt offen - wähl einen mit dem Knopf „Räume“.',
+        'El gran concierto de The Spaggs todavía se está montando: por ahora, el juego termina aquí. Todas las salas siguen abiertas: elige una con el botón Salas.',
+        'The Spaggsの大舞台はまだ準備中です：今のところ、ゲームはここで終わりです。どの部屋にもいつでも入れます：「部屋一覧」ボタンで選んでください。',
       )}
     </p>
     <div class="game-card-actions">
       <button class="game-card-play" type="button" use:focusOnMount onclick={onPick}>
-        {context.t('Pick a room', 'Choisir une salle')}
+        {context.t(
+          'Pick a room',
+          'Choisir une salle',
+          'Raum wählen',
+          'Elige una sala',
+          '部屋を選択',
+        )}
       </button>
     </div>
   </div>

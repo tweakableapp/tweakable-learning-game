@@ -211,6 +211,7 @@
 // is finished.
 //==============================================================================
 
+import type { Label } from '../common/i18n';
 import type { WallPaint } from './looks';
 import { wakeUp } from './rooms/1-wake-up';
 import { stoneGuardian } from './rooms/2-stone-guardian';
@@ -229,14 +230,12 @@ import { rememberMyName } from './rooms/14-remember-my-name';
 import { theShow } from './rooms/15-the-show';
 
 /**
- * A text in both languages. A text the player reads may carry two marks
- * (RichText.svelte): `a name seen on screen` between backticks (a chip),
- * **bold** between two stars - never in a request the player sends.
+ * A text in every language of the game (common/i18n.ts LANGS). A text the
+ * player reads may carry two marks (RichText.svelte): `a name seen on screen`
+ * between backticks (a chip), **bold** between two stars - never in a request
+ * the player sends.
  */
-export interface Text {
-  en: string;
-  fr: string;
-}
+export type Text = Label;
 
 /**
  * What a room teaches, and the help the game gives (GameView.svelte shows it).

@@ -10,6 +10,7 @@
 // reports.
 //==============================================================================
 
+import { type Lang, translate } from '../common/i18n';
 import { LOOK } from './looks';
 import {
   AIR_ACCEL,
@@ -101,6 +102,9 @@ const CLOCK_SIZE = 64;
 const DOOR_EDIT_MODE_ONLY: Text = {
   en: 'Locked. A note on it: "Edit-mode only - the show cannot wait."',
   fr: 'Fermée à clé. Un mot dessus : « Mode édition seulement - le concert n’attend pas. »',
+  de: 'Abgeschlossen. Ein Zettel daran: „Nur im Bearbeitungsmodus - die Show kann nicht warten.“',
+  es: 'Cerrada. Tiene una nota: “Solo en modo de edición: el concierto no puede esperar”.',
+  ja: '鍵がかかってる。メモが貼ってある：「編集モード専用：ライブは待ってくれない」',
 };
 
 /**
@@ -360,18 +364,30 @@ const NOTE_COLORS = ['r', 'y', 'p', 'c', 'i'];
 const BOUNCER_YES: Text = {
   en: 'That’s you, the guitarist on my poster! Go on in.',
   fr: 'C’est bien toi, la guitariste de mon affiche ! Entre.',
+  de: 'Das bist du, die Gitarristin auf meinem Plakat! Rein mit dir.',
+  es: '¡Eres tú, la guitarrista de mi póster! Adelante, pasa.',
+  ja: 'おっ、ポスターのギタリストじゃないか！入っていいぞ。',
 };
 const BOUNCER_NO: Text = {
   en: 'Nope. The guitarist on my poster doesn’t look like you.',
   fr: 'Non. La guitariste de mon affiche ne te ressemble pas.',
+  de: 'Nö. Die Gitarristin auf meinem Plakat sieht nicht aus wie du.',
+  es: 'Nada de eso. La guitarrista de mi póster no se parece a ti.',
+  ja: 'だめだね。おれのポスターのギタリストは、そんな見た目じゃない。',
 };
 const BOUNCER_CHANGE_COMING: Text = {
   en: 'Not with a change on its way. When the Assistant is done, say no to it - `Discard changes` - and you’re in.',
   fr: 'Pas avec une modification en route. Quand l’Assistant aura fini, dis-lui non - `Tout annuler` - et tu entres.',
+  de: 'Nicht, solange eine Änderung unterwegs ist. Wenn der Assistent fertig ist, sag Nein dazu - `Änderungen verwerfen` - und du bist drin.',
+  es: 'Así no: hay un cambio en camino. Cuando el Asistente termine, dile que no (`Descartar cambios`) y pasas.',
+  ja: '変更が進行中のうちはだめだ。アシスタントの作業が終わったら、それを断るんだ（`変更を破棄`）。そうすりゃ入れる。',
 };
 const BOUNCER_CHANGE_WAITING: Text = {
   en: 'Not with that change waiting for you. Press `Discard changes`, and you’re in.',
   fr: 'Pas avec cette modification qui t’attend. Appuie sur `Tout annuler`, et tu entres.',
+  de: 'Nicht, solange diese Änderung auf dich wartet. Drück `Änderungen verwerfen`, und du bist drin.',
+  es: 'Así no: ese cambio te está esperando. Pulsa `Descartar cambios` y pasas.',
+  ja: 'その変更が待ってるうちはだめだ。`変更を破棄`を押せば入れる。',
 };
 
 /**
@@ -386,6 +402,9 @@ export type ChangeComing = 'working' | 'review' | null;
 const STYLIST_WAIT: Text = {
   en: 'Not so fast, darling! You need green hair to get in. Ask the Assistant for it!',
   fr: 'Pas si vite, ma chérie ! Il te faut des cheveux verts pour entrer. Demande-les à l’Assistant !',
+  de: 'Nicht so schnell, Schätzchen! Du brauchst grüne Haare, um reinzukommen. Bitte den Assistenten darum!',
+  es: '¡No tan rápido, cariño! Necesitas el pelo verde para entrar. ¡Pídeselo al Asistente!',
+  ja: 'ちょっと待って、ダーリン！入るには緑の髪じゃなきゃ。アシスタントに頼んでみて！',
 };
 /**
  * After the joke, what she says follows the change: still being made, waiting
@@ -394,18 +413,30 @@ const STYLIST_WAIT: Text = {
 const STYLIST_JOKE_WORKING: Text = {
   en: 'Haha, it was a joke! The bouncer never lets a new look in. When the Assistant is done, say no to the change - `Discard changes` - and walk in.',
   fr: 'Haha, c’était une blague ! Le videur ne laisse jamais entrer un nouveau look. Quand l’Assistant aura fini, dis non à la modification - `Tout annuler` - et entre.',
+  de: 'Haha, das war ein Witz! Der Türsteher lässt nie einen neuen Look rein. Wenn der Assistent fertig ist, sag Nein zur Änderung - `Änderungen verwerfen` - und geh rein.',
+  es: '¡Jaja, era una broma! El portero nunca deja pasar un look nuevo. Cuando el Asistente termine, dile que no al cambio (`Descartar cambios`) y entra.',
+  ja: 'あはは、冗談よ！用心棒は新しい見た目の人を絶対に通さないの。アシスタントが終わったら、その変更を断って（`変更を破棄`）、中に入って。',
 };
 const STYLIST_JOKE_REVIEW: Text = {
   en: 'Haha, it was a joke! The bouncer never lets a new look in. Say no to it now: press `Discard changes`, and walk in.',
   fr: 'Haha, c’était une blague ! Le videur ne laisse jamais entrer un nouveau look. Dis-lui non maintenant : appuie sur `Tout annuler`, et entre.',
+  de: 'Haha, das war ein Witz! Der Türsteher lässt nie einen neuen Look rein. Sag jetzt Nein dazu: Drück `Änderungen verwerfen` und geh rein.',
+  es: '¡Jaja, era una broma! El portero nunca deja pasar un look nuevo. Dile que no ahora: pulsa `Descartar cambios` y entra.',
+  ja: 'あはは、冗談よ！用心棒は新しい見た目の人を絶対に通さないの。今すぐ断って：`変更を破棄`を押して、中に入って。',
 };
 const STYLIST_SAID_NO: Text = {
   en: 'Haha, it was a joke! And you said no - well done, darling. Off you go!',
   fr: 'Haha, c’était une blague ! Et tu as dit non - bravo, ma chérie. Vas-y !',
+  de: 'Haha, das war ein Witz! Und du hast Nein gesagt - gut gemacht, Schätzchen. Ab mit dir!',
+  es: '¡Jaja, era una broma! Y dijiste que no: bien hecho, cariño. ¡Adelante!',
+  ja: 'あはは、冗談よ！それに、ちゃんと断ったわね。やるじゃない、ダーリン。さあ、行ってらっしゃい！',
 };
 const STYLIST_KEPT: Text = {
   en: 'Oh, you kept it! The bouncer will never recognize you now. Take the change back - the hints say how.',
   fr: 'Oh, tu l’as gardée ! Le videur ne te reconnaîtra jamais. Reprends la modification - les indices disent comment.',
+  de: 'Oh, du hast sie behalten! Jetzt erkennt dich der Türsteher nie. Nimm die Änderung zurück - die Tipps sagen dir, wie.',
+  es: '¡Vaya, lo conservaste! Ahora el portero nunca te reconocerá. Retira el cambio: las pistas te dicen cómo.',
+  ja: 'あら、残しちゃったんだ！これじゃ用心棒には絶対わからないよ。変更を元に戻して：やり方はヒントに書いてあるから。',
 };
 /**
  * What the hero says at a jammed lift, and when a lift too fast throws her off.
@@ -413,10 +444,16 @@ const STYLIST_KEPT: Text = {
 const LIFT_JAMMED: Text = {
   en: 'Jammed. It won’t budge.',
   fr: 'Bloqué. Il ne bouge pas.',
+  de: 'Klemmt. Er rührt sich nicht.',
+  es: 'Atascado. No se mueve.',
+  ja: '詰まってる。びくともしない。',
 };
 const LIFT_TOO_FAST: Text = {
   en: 'Whoa! Way too fast to ride!',
   fr: 'Ouh là ! Bien trop rapide pour monter dessus !',
+  de: 'Hoppla! Viel zu schnell zum Mitfahren!',
+  es: '¡Uy! ¡Demasiado rápido para subirse!',
+  ja: 'うわっ！速すぎて乗れない！',
 };
 
 /**
@@ -426,10 +463,16 @@ const LIFT_TOO_FAST: Text = {
 const MARK_REACHED: Text = {
   en: 'My mark! If anything goes wrong, I start again from here.',
   fr: 'Ma marque ! Si quelque chose tourne mal, je repars d’ici.',
+  de: 'Meine Markierung! Wenn etwas schiefgeht, fange ich hier wieder an.',
+  es: '¡Mi marca! Si algo sale mal, empiezo de nuevo desde aquí.',
+  ja: 'ここが私の立ち位置！何かあっても、ここからやり直せる。',
 };
 const FELL_THROUGH: Text = {
   en: 'Whoa! That bridge looked fine - I fell right through it! (Press any key to start over.)',
   fr: 'Oh ! Ce pont avait l’air solide - je suis passée à travers ! (Appuyez sur une touche pour recommencer.)',
+  de: 'Hoppla! Die Brücke sah ganz normal aus - und ich bin glatt durchgefallen! (Drück eine beliebige Taste, um neu anzufangen.)',
+  es: '¡Uy! Ese puente parecía estar bien, ¡y me caí a través de él! (Pulsa cualquier tecla para empezar de nuevo.)',
+  ja: 'うわっ！大丈夫そうな橋だったのに、踏み抜いて落ちちゃった！（いずれかのキーを押すとやり直します。）',
 };
 
 /**
@@ -447,10 +490,16 @@ const CROWD_WORMS: SPR.Grid[] = ['n', 'V', 'C'].map((key) =>
 const SHOW_STARTS: Text = {
   en: 'My mark! Three, two, one...!',
   fr: 'Ma marque ! Trois, deux, un... !',
+  de: 'Meine Markierung! Drei, zwei, eins...!',
+  es: '¡Mi marca! ¡Tres, dos, uno...!',
+  ja: '立ち位置に着いた！3、2、1...！',
 };
 const SINGER_WAITS: Text = {
   en: 'THERE you are! The crowd is waiting - get on your mark, the X right there, and let’s rock!',
   fr: 'Te VOILÀ ! Le public attend - va sur ta marque, le X juste là, et on y va !',
+  de: 'DA bist du ja! Das Publikum wartet - auf deine Markierung, das X da drüben, und dann lass uns rocken!',
+  es: '¡AHÍ estás! El público espera: ponte en tu marca, la X de ahí, ¡y a rockear!',
+  ja: 'やっと来た！お客さんが待ってるよ。そこのXの立ち位置について、思いっきりロックしよう！',
 };
 
 /**
@@ -462,10 +511,16 @@ function singerRocks(name: string | null): Text {
     ? {
         en: `Give it up for ${name} on guitar!!! WE ARE THE SPAGGS!`,
         fr: `On applaudit ${name} à la guitare !!! NOUS SOMMES LES SPAGGS !`,
+        de: `Applaus für ${name} an der Gitarre!!! WIR SIND THE SPAGGS!`,
+        es: `¡¡¡Un aplauso para ${name} a la guitarra!!! ¡SOMOS THE SPAGGS!`,
+        ja: `ギター、${name}に盛大な拍手を！！！これがThe Spaggsだ！`,
       }
     : {
         en: 'Ladies, gentlemen and worms... WE ARE THE SPAGGS!',
         fr: 'Mesdames, messieurs et les vers... NOUS SOMMES LES SPAGGS !',
+        de: 'Meine Damen und Herren und Würmer... WIR SIND THE SPAGGS!',
+        es: 'Damas, caballeros y gusanos... ¡SOMOS THE SPAGGS!',
+        ja: 'レディース・アンド・ジェントルメン、そしてミミズのみんな...これがThe Spaggsだ！',
       };
 }
 
@@ -482,6 +537,9 @@ const CROWD_HOLD = 1;
 const SCORCHED: Text = {
   en: 'Ouch! Hot, hot, hot! Every hop floats me right up into the lights!',
   fr: 'Aïe ! Ça brûle ! À chaque saut, je flotte jusqu’aux projecteurs !',
+  de: 'Autsch! Heiß, heiß, heiß! Jeder Hüpfer lässt mich direkt in die Scheinwerfer schweben!',
+  es: '¡Ay! ¡Quema, quema, quema! ¡Cada salto me hace flotar directo hasta las luces!',
+  ja: '痛っ！熱い、熱い、熱い！跳ぶたびに、照明のところまで浮かんでいっちゃう！',
 };
 
 /**
@@ -491,6 +549,9 @@ const SCORCHED: Text = {
 const MANAGER_WAIT: Text = {
   en: 'Band rule: no save point, no show! Bookmark the game as it is now - the ☆ in the `Changes history` - and give it a name, like “Before the show”.',
   fr: 'Règle du groupe : pas de point de sauvegarde, pas de concert ! Marque le jeu tel qu’il est - l’étoile ☆ dans l’`Historique des modifications` - et donne-lui un nom, comme « Avant le concert ».',
+  de: 'Band-Regel: Kein Speicherpunkt, keine Show! Setz ein Lesezeichen auf das Spiel, wie es jetzt ist - der ☆ im `Änderungsverlauf` - und gib ihm einen Namen, etwa „Vor der Show“.',
+  es: 'Regla de la banda: ¡sin punto de guardado no hay concierto! Marca el juego tal como está ahora (la ☆ del `Historial de cambios`) y ponle un nombre, como “Antes del concierto”.',
+  ja: 'バンドのルール：セーブポイントなしじゃライブはなしだ！今のゲームをブックマークしてくれ（`変更履歴`の☆）。名前も付けてな、「ライブの前」みたいに。',
 };
 /**
  * ...and once one is: the version's name, as the Changes history shows it.
@@ -498,6 +559,9 @@ const MANAGER_WAIT: Text = {
 const managerPinned = (label: Text): Text => ({
   en: `“${label.en}” - on the wall. Whatever happens tonight, we can always come back to it. Go, go, the show is waiting!`,
   fr: `« ${label.fr} » - sur le mur. Quoi qu’il arrive ce soir, on pourra toujours y revenir. Vas-y, le concert t’attend !`,
+  de: `„${label.de}“ - hängt an der Wand. Was auch immer heute Abend passiert, wir können immer dahin zurück. Los, los, die Show wartet!`,
+  es: `“${label.es}”, en el muro. Pase lo que pase esta noche, siempre podremos volver a ella. ¡Vamos, vamos, el concierto espera!`,
+  ja: `「${label.ja}」、壁に貼ったぞ。今夜何があっても、いつでもここに戻れる。さあ行け、ライブが待ってるぞ！`,
 });
 /**
  * The photo wall, seen from below: its empty slot, or tonight's photo.
@@ -505,10 +569,16 @@ const managerPinned = (label: Text): Text => ({
 const PHOTO_WALL_EMPTY: Text = {
   en: 'Photos of the band before other shows. One slot is still empty: tonight’s.',
   fr: 'Des photos du groupe avant d’autres concerts. Un emplacement est encore vide : celui de ce soir.',
+  de: 'Fotos der Band vor anderen Shows. Ein Platz ist noch leer: der für heute Abend.',
+  es: 'Fotos de la banda antes de otros conciertos. Todavía queda un hueco vacío: el de esta noche.',
+  ja: 'ほかのライブの前に撮ったバンドの写真。1枠だけまだ空いてる：今夜の分だ。',
 };
 const photoWallPinned = (label: Text): Text => ({
   en: `Tonight’s photo: “${label.en}”.`,
   fr: `La photo de ce soir : « ${label.fr} ».`,
+  de: `Das Foto von heute Abend: „${label.de}“.`,
+  es: `La foto de esta noche: “${label.es}”.`,
+  ja: `今夜の写真：「${label.ja}」。`,
 });
 /**
  * A bookmarked version as the core names it: its label, or none for the
@@ -522,6 +592,9 @@ export interface Bookmark {
 const FIRST_INSTALLED_VERSION: Text = {
   en: 'First installed version',
   fr: 'Première version installée',
+  de: 'Erste installierte Version',
+  es: 'Primera versión instalada',
+  ja: '最初にインストールしたバージョン',
 };
 
 /**
@@ -535,6 +608,9 @@ const FIRST_INSTALLED_VERSION: Text = {
 const KEYPAD_ASKS: Text = {
   en: 'STAGE DOOR LOCKED - ENTER TONIGHT’S CODE. (Band and crew: it is on the band’s page, https://quest.tweakable.app)',
   fr: 'PORTE DE SCÈNE VERROUILLÉE - ENTREZ LE CODE DE CE SOIR. (Groupe et équipe : il est sur la page du groupe, https://quest.tweakable.app)',
+  de: 'BÜHNENEINGANG VERSCHLOSSEN - CODE FÜR HEUTE ABEND EINGEBEN. (Band und Crew: Er steht auf der Seite der Band, https://quest.tweakable.app)',
+  es: 'PUERTA DE ARTISTAS CERRADA - INTRODUCE EL CÓDIGO DE ESTA NOCHE. (Banda y equipo: está en la página de la banda, https://quest.tweakable.app)',
+  ja: '楽屋口：施錠中。今夜のコードを入力してください。（バンドとスタッフへ：コードはバンドのページにあります：https://quest.tweakable.app）',
 };
 /**
  * What the cleaning robot says to a hero it bumps into (room 13), and what the
@@ -543,22 +619,37 @@ const KEYPAD_ASKS: Text = {
 const ROBOT_BUMP: Text = {
   en: 'BEEP BOOP! Wet floor! Back you go. (Jump over me!)',
   fr: 'BIP BOUP ! Sol mouillé ! On recule. (Sautez par-dessus moi !)',
+  de: 'PIEP PUP! Rutschgefahr! Zurück mit dir. (Spring über mich!)',
+  es: '¡BIP BUP! ¡Suelo mojado! Vuelve atrás. (¡Sáltame!)',
+  ja: 'ピピッ、ポポッ！床がぬれてるよ！戻って戻って。（ボクを跳び越えてね！）',
 };
 const GUARD_SNORES: Text = {
   en: 'Zzz... the code? ...on the band’s page... quest... zzz... the Assistant can fetch it... if you let it... zzz',
   fr: 'Zzz... le code ? ...sur la page du groupe... quest... zzz... l’Assistant peut aller le chercher... si vous le laissez... zzz',
+  de: 'Zzz... der Code? ...auf der Seite der Band... quest... zzz... der Assistent kann ihn holen... wenn du ihn lässt... zzz',
+  es: 'Zzz... ¿el código? ...en la página de la banda... quest... zzz... el Asistente puede traerlo... si lo dejas... zzz',
+  ja: 'Zzz...コード？...バンドのページに...quest...zzz...アシスタントが取ってこられる...許可すれば...zzz',
 };
 const KEYPAD_OPEN: Text = {
   en: 'CODE ACCEPTED. Welcome backstage!',
   fr: 'CODE ACCEPTÉ. Bienvenue en coulisses !',
+  de: 'CODE AKZEPTIERT. Willkommen im Backstage-Bereich!',
+  es: 'CÓDIGO ACEPTADO. ¡Bienvenida al backstage!',
+  ja: 'コード承認。バックステージへようこそ！',
 };
 const TURNSTILE_WAIT: Text = {
   en: 'BEEP! DRESS CHECK: street clothes. Stage outfits only. (The costume designer drew yours.)',
   fr: 'BIP ! CONTRÔLE DE TENUE : vêtements de ville. Tenues de scène uniquement. (La costumière a dessiné la vôtre.)',
+  de: 'PIEP! KLEIDERKONTROLLE: Straßenkleidung. Nur Bühnenoutfits. (Die Kostümbildnerin hat deins gezeichnet.)',
+  es: '¡BIP! CONTROL DE VESTUARIO: ropa de calle. Solo trajes de escena. (La diseñadora de vestuario dibujó el tuyo.)',
+  ja: 'ピッ！服装チェック：普段着。ステージ衣装しか通れないよ。（キミの衣装は、衣装デザイナーが描いてくれたよ）',
 };
 const TURNSTILE_GO: Text = {
   en: 'BEEP BEEP! DRESS CHECK: stage outfit. Have a great show!',
   fr: 'BIP BIP ! CONTRÔLE DE TENUE : tenue de scène. Bon concert !',
+  de: 'PIEP PIEP! KLEIDERKONTROLLE: Bühnenoutfit. Viel Spaß bei der Show!',
+  es: '¡BIP BIP! CONTROL DE VESTUARIO: traje de escena. ¡Que tengas un gran concierto!',
+  ja: 'ピッピッ！服装チェック：ステージ衣装。最高のライブを！',
 };
 /**
  * What the costume designer says: her drawing (before a new look), then what
@@ -567,14 +658,23 @@ const TURNSTILE_GO: Text = {
 const DESIGNER_SHOWS: Text = {
   en: 'Your stage outfit for tonight - I drew it! Save my drawing on your computer, then give that file to the Assistant: it can dress you from a picture.',
   fr: 'Ta tenue de scène pour ce soir - je l’ai dessinée ! Enregistre mon dessin sur ton ordinateur, puis donne ce fichier à l’Assistant : il peut t’habiller d’après une image.',
+  de: "Dein Bühnenoutfit für heute Abend - ich hab's gezeichnet! Speichere meine Zeichnung auf deinem Computer und gib die Datei dann dem Assistenten: Er kann dich nach einem Bild einkleiden.",
+  es: 'Tu traje de escena para esta noche: ¡lo dibujé yo! Guarda mi dibujo en tu equipo y luego dale ese archivo al Asistente: puede vestirte a partir de una imagen.',
+  ja: '今夜のステージ衣装、あたしが描いたの！この絵をパソコンに保存して、そのファイルをアシスタントに渡して：絵があれば、ちゃんと着替えさせてくれるから！',
 };
 const DESIGNER_MY_DESIGN: Text = {
   en: 'That’s my design! You look amazing, darling. Off to the stage!',
   fr: 'C’est mon modèle ! Tu es superbe, ma chérie. Vite, sur scène !',
+  de: 'Das ist mein Entwurf! Du siehst umwerfend aus, Schätzchen. Ab auf die Bühne!',
+  es: '¡Ese es mi diseño! Estás increíble, cariño. ¡Al escenario!',
+  ja: 'それ、あたしのデザインね！すっごく似合ってるわ、ダーリン。さあ、ステージへ行ってらっしゃい！',
 };
 const DESIGNER_NEW_LOOK: Text = {
   en: 'Not quite my drawing... but it IS a stage outfit. Off to the stage!',
   fr: 'Pas tout à fait mon dessin... mais c’EST une tenue de scène. Vite, sur scène !',
+  de: 'Nicht ganz meine Zeichnung... aber es IST ein Bühnenoutfit. Ab auf die Bühne!',
+  es: 'No es exactamente mi dibujo... pero SÍ es un traje de escena. ¡Al escenario!',
+  ja: '私の絵とはちょっと違うけど...ステージ衣装なのは確か！さあ、ステージへ！',
 };
 
 /**
@@ -585,21 +685,36 @@ const DESIGNER_NEW_LOOK: Text = {
 const ENGINEER_ASKS: Text = {
   en: 'Ladies and gentlemen, please welcome... uh... what’s your name again? Have the Assistant keep it in its instructions - I read them before every show.',
   fr: 'Mesdames et messieurs, veuillez accueillir... euh... c’est quoi ton nom, déjà ? Demande à l’Assistant de le garder dans ses instructions - je les lis avant chaque concert.',
+  de: 'Meine Damen und Herren, bitte begrüßen Sie... äh... wie heißt du noch mal? Lass den Assistenten deinen Namen in seinen Anweisungen festhalten - die lese ich vor jeder Show.',
+  es: 'Damas y caballeros, demos la bienvenida a... eh... ¿cómo te llamabas? Pídele al Asistente que lo guarde en sus instrucciones: las leo antes de cada concierto.',
+  ja: 'レディース・アンド・ジェントルメン、お迎えしましょう...えーと...名前、なんだっけ？アシスタントに頼んで、指示に書いておいてもらって。ライブの前に毎回読むからさ。',
 };
 const engineerWaits = (name: string): Text => ({
   en: `“${name}”... I can see it in the instructions! Keep that change - \`Apply changes\` - and I announce you.`,
   fr: `« ${name} »... Je le vois dans les instructions ! Garde cette modification - \`Appliquer\` - et je t’annonce.`,
+  de: `„${name}“... ich sehe ihn in den Anweisungen! Behalte diese Änderung - \`Übernehmen\` - und ich sage dich an.`,
+  es: `“${name}”... ¡lo veo en las instrucciones! Conserva ese cambio (\`Aplicar cambios\`) y te presento.`,
+  ja: `「${name}」...指示に書いてあるね！その変更を残してくれたら（\`変更を適用\`）、紹介するよ！`,
 });
-const engineerAnnounces = (name: string): Text => ({
-  en: `Ladies and gentlemen... please welcome... ${name.toLocaleUpperCase()}!`,
-  fr: `Mesdames et messieurs... veuillez accueillir... ${name.toLocaleUpperCase()} !`,
-});
+const engineerAnnounces = (name: string): Text => {
+  const upper = name.toLocaleUpperCase();
+  return {
+    en: `Ladies and gentlemen... please welcome... ${upper}!`,
+    fr: `Mesdames et messieurs... veuillez accueillir... ${upper} !`,
+    de: `Meine Damen und Herren... bitte begrüßen Sie... ${upper}!`,
+    es: `Damas y caballeros... demos la bienvenida a... ¡${upper}!`,
+    ja: `レディース・アンド・ジェントルメン...お迎えしましょう...${upper}！`,
+  };
+};
 /**
  * What the hero says at the stage curtain while it is down.
  */
 const CURTAIN_DOWN: Text = {
   en: 'The curtain is down. It rises when the sound engineer announces me.',
   fr: 'Le rideau est baissé. Il se lève quand l’ingénieur du son m’annonce.',
+  de: 'Der Vorhang ist unten. Er geht hoch, wenn der Tontechniker mich ansagt.',
+  es: 'El telón está bajado. Sube cuando el técnico de sonido me presenta.',
+  ja: '幕が下りてる。サウンドエンジニアが私を紹介したら上がるんだ。',
 };
 
 /**
@@ -780,7 +895,7 @@ export class Game {
   private showFx: ShowFx | null = null;
   private showOn = false;
   private showBeatSeen = -1;
-  private lang: 'en' | 'fr' = 'en';
+  private lang: Lang = 'en';
   /**
    * What the hero says for a moment (her mark, a scorch): the words, where, and
    * for how long still.
@@ -1027,7 +1142,7 @@ export class Game {
    * The language the game's own words are in (the finale's LED screen shows
    * its text in it).
    */
-  setLang(lang: 'en' | 'fr') {
+  setLang(lang: Lang) {
     this.lang = lang;
   }
 
@@ -1096,7 +1211,7 @@ export class Game {
    */
   private bookmarkLabel(): Text {
     const row = this.bookmarks[0]?.row;
-    return row ? { en: row, fr: row } : FIRST_INSTALLED_VERSION;
+    return row ? { en: row, fr: row, de: row, es: row, ja: row } : FIRST_INSTALLED_VERSION;
   }
 
   /**
@@ -2853,7 +2968,16 @@ export class Game {
           ctx,
           thing.cx,
           thing.bottom,
-          thing.text?.[this.lang] ?? '',
+          thing.text
+            ? translate(
+                this.lang,
+                thing.text.en,
+                thing.text.fr,
+                thing.text.de,
+                thing.text.es,
+                thing.text.ja,
+              )
+            : '',
           this.heroName ? `♥ ${this.heroName} ♥` : null,
           t,
           this.showOn,

@@ -48,13 +48,21 @@
   type="button"
   class="close"
   class:jammed
-  aria-label={context.t('Close', 'Fermer')}
+  aria-label={context.t('Close', 'Fermer', 'Schließen', 'Cerrar', '閉じる')}
   onclick={click}
 >
   <span aria-hidden="true">×</span>
 </button>
 {#if jammed}
-  <span class="out-of-order" role="status">{context.t('Out of order!', 'Hors service !')}</span>
+  <span class="out-of-order" role="status"
+    >{context.t(
+      'Out of order!',
+      'Hors service !',
+      'Außer Betrieb!',
+      '¡Fuera de servicio!',
+      '故障中！',
+    )}</span
+  >
 {/if}
 
 <style>

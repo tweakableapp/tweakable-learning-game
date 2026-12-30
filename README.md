@@ -11,7 +11,7 @@ to the stage, and most rooms are only finished by asking the Tweakable Assistant
   reach), its lasting instructions, and a finale: the show, where the player changes anything they like.
 - **A room guide** in every room: the steps that teach its lesson, ticked as the player does them.
 - **A title screen** (Start, or Continue + New game), the progress saved, a room picker, pixel art drawn at
-  320 x 192 and scaled by whole numbers, English and French.
+  320 x 192 and scaled by whole numbers, in English, French, German, Spanish and Japanese.
 
 This README describes the app as shipped. The app is malleable: once its user reshapes it, the code is the
 truth and this README can differ from it (the Assistant keeps `AGENTS.md` in step, not this file).

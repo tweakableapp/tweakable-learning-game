@@ -106,7 +106,8 @@ export function drawStageTile(
 
 /**
  * The screen's letters, 3 x 5 pixels each ('#' = lit). Accents are dropped
- * before (É = E); a letter not here is a space.
+ * before (É = E); a letter of another script is written with the system font
+ * (drawPixelText); any other character not here is a space.
  */
 const FONT: Record<string, string[]> = {
   A: ['.#.', '#.#', '###', '#.#', '#.#'],
@@ -162,11 +163,31 @@ const FONT: Record<string, string[]> = {
  * apostrophes made straight.
  */
 function screenText(text: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[\u2018\u2019]/g, "'")
-    .toUpperCase();
+  return (
+    text
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      // Back together what is not a Latin accent (が = か + ゛).
+      .normalize('NFC')
+      .replace(/[\u2018\u2019]/g, "'")
+      .toUpperCase()
+  );
+}
+
+/**
+ * Whether a character is a letter of another script than the screen's Latin
+ * letters (a hero's name in Japanese, Greek...): written with the system font,
+ * two letter widths wide, instead of left out.
+ */
+function isOtherScript(ch: string): boolean {
+  return /\p{L}/u.test(ch) && !/\p{Script=Latin}/u.test(ch);
+}
+
+/**
+ * How many letter widths a character takes on the screen.
+ */
+function cells(ch: string): number {
+  return isOtherScript(ch) ? 2 : 1;
 }
 
 /**
@@ -174,11 +195,13 @@ function screenText(text: string): string {
  * two letters).
  */
 function textWidth(text: string, scale: number): number {
-  return text.length ? (text.length * 4 - 1) * scale : 0;
+  const n = [...text].reduce((sum, ch) => sum + cells(ch), 0);
+  return n ? (n * 4 - 1) * scale : 0;
 }
 
 /**
- * Write `text` in screen letters from (x, y), each pixel `scale` x `scale`.
+ * Write `text` in screen letters from (x, y), each pixel `scale` x `scale`
+ * (a letter of another script in the system font, as tall as the letters).
  */
 function drawPixelText(
   ctx: CanvasRenderingContext2D,
@@ -187,15 +210,25 @@ function drawPixelText(
   y: number,
   scale: number,
 ) {
-  [...text].forEach((ch, i) => {
+  let cell = 0;
+  for (const ch of text) {
+    const left = x + cell * 4 * scale;
+    cell += cells(ch);
+    if (isOtherScript(ch)) {
+      ctx.font = `bold ${7 * scale}px sans-serif`;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillText(ch, left + 3.5 * scale, y + 2.5 * scale);
+      continue;
+    }
     const glyph = FONT[ch];
-    if (!glyph) return;
+    if (!glyph) continue;
     glyph.forEach((row, ry) => {
       [...row].forEach((c, rx) => {
-        if (c === '#') ctx.fillRect(x + (i * 4 + rx) * scale, y + ry * scale, scale, scale);
+        if (c === '#') ctx.fillRect(left + rx * scale, y + ry * scale, scale, scale);
       });
     });
-  });
+  }
 }
 
 /**

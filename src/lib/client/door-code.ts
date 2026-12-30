@@ -17,6 +17,9 @@ import type { Text } from '$lib/game/rooms';
 export const DOOR_SHUT_BY_KEYPAD: Text = {
   en: 'Locked. The keypad wants tonight’s code.',
   fr: 'Verrouillée. Le clavier veut le code de ce soir.',
+  de: 'Abgeschlossen. Das Tastenfeld will den Code für heute Abend.',
+  es: 'Cerrada. El teclado numérico pide el código de esta noche.',
+  ja: '鍵がかかってる。キーパッドが今夜のコードを求めてる。',
 };
 
 /**

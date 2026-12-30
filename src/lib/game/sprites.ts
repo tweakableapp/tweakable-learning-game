@@ -13,6 +13,8 @@
 // generated in scenery.ts instead.
 //==============================================================================
 
+import type { Label } from '../common/i18n';
+
 export type Grid = readonly string[];
 
 // --- The hero (16 x 16, facing right; flipped when walking left) -------------
@@ -28,7 +30,7 @@ export type Grid = readonly string[];
 
 export interface HeroVariant {
   id: string;
-  name: { en: string; fr: string };
+  name: Label;
   /**
    * Rows 0-11 of the 16 x 16 frame.
    */
@@ -82,7 +84,13 @@ export const HERO_ID = 'guitar';
 export const HEROES: readonly HeroVariant[] = [
   {
     id: 'blob',
-    name: { en: 'Clay blob', fr: 'Boule d’argile' },
+    name: {
+      en: 'Clay blob',
+      fr: 'Boule d’argile',
+      de: 'Knetklumpen',
+      es: 'Bola de plastilina',
+      ja: '粘土のかたまり',
+    },
     head: [
       '................',
       '................',
@@ -106,7 +114,7 @@ export const HEROES: readonly HeroVariant[] = [
   },
   {
     id: 'sprout',
-    name: { en: 'Sprout', fr: 'Pousse' },
+    name: { en: 'Sprout', fr: 'Pousse', de: 'Keimling', es: 'Brote', ja: '新芽' },
     head: [
       '.....gg..gg.....',
       '....gGGggGGg....',
@@ -130,7 +138,7 @@ export const HEROES: readonly HeroVariant[] = [
   },
   {
     id: 'bot',
-    name: { en: 'Bot', fr: 'Robot' },
+    name: { en: 'Bot', fr: 'Robot', de: 'Bot', es: 'Bot', ja: 'ロボット' },
     head: [
       '.......r........',
       '.......k........',
@@ -154,7 +162,7 @@ export const HEROES: readonly HeroVariant[] = [
   },
   {
     id: 'cat',
-    name: { en: 'Cat', fr: 'Chat' },
+    name: { en: 'Cat', fr: 'Chat', de: 'Katze', es: 'Gato', ja: 'ネコ' },
     head: [
       '...kk......kk...',
       '...kbk....kbk...',
@@ -180,7 +188,13 @@ export const HEROES: readonly HeroVariant[] = [
     // A nod to a certain 1969 album cover: long hair, a pink dress and a
     // sunburst guitar.
     id: 'guitar',
-    name: { en: 'Guitar girl', fr: 'Guitariste' },
+    name: {
+      en: 'Guitar girl',
+      fr: 'Guitariste',
+      de: 'Gitarristin',
+      es: 'Chica de la guitarra',
+      ja: 'ギターの女の子',
+    },
     head: [
       '................',
       '.....kkkkkk.....',
@@ -212,7 +226,13 @@ export const HEROES: readonly HeroVariant[] = [
   },
   {
     id: 'wizard',
-    name: { en: 'Little wizard', fr: 'Petit magicien' },
+    name: {
+      en: 'Little wizard',
+      fr: 'Petit magicien',
+      de: 'Kleiner Zauberer',
+      es: 'Pequeño mago',
+      ja: '小さな魔法使い',
+    },
     head: [
       '........kk......',
       '.......kcck.....',
@@ -236,7 +256,7 @@ export const HEROES: readonly HeroVariant[] = [
   },
   {
     id: 'frog',
-    name: { en: 'Frog', fr: 'Grenouille' },
+    name: { en: 'Frog', fr: 'Grenouille', de: 'Frosch', es: 'Rana', ja: 'カエル' },
     head: [
       '................',
       '................',

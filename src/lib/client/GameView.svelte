@@ -208,7 +208,7 @@
   });
   // The game's own words (the finale's LED screen) in the app's language.
   $effect(() => {
-    game?.setLang(context.getCurrentLang() === 'fr' ? 'fr' : 'en');
+    game?.setLang(context.getCurrentLang());
   });
 
   async function readHeroName() {
@@ -612,7 +612,8 @@
 
   /**
    * Where the player is, for the Assistant (a sentence the core adds to each
-   * request the player sends).
+   * request the player sends): the room's English title, and the one on the
+   * player's screen when the game is in another language.
    */
   function whereForAssistant(index: number, r: Room, onTitle: boolean): string {
     const state = progress?.finished.includes(r.id)
@@ -620,8 +621,10 @@
       : r.lesson
         ? 'a lesson room, not finished yet'
         : 'a room without a lesson';
+    const shown = context.t(r.title.en, r.title.fr, r.title.de, r.title.es, r.title.ja);
+    const title = shown === r.title.en ? `"${shown}"` : `"${r.title.en}" (on screen: "${shown}")`;
     return (
-      `The player is in room ${index + 1} of the game, "${r.title.en}" / "${r.title.fr}" ` +
+      `The player is in room ${index + 1} of the game, ${title} ` +
       `(ROOMS[${index}], id '${r.id}' - ${state})` +
       (onTitle ? ', with the title screen open over it.' : '.')
     );
@@ -735,7 +738,15 @@
    * computer (their Save dialog).
    */
   function saveFromBubble() {
-    void saveDrawing(context.t('Save the drawing', 'Enregistrer le dessin'));
+    void saveDrawing(
+      context.t(
+        'Save the drawing',
+        'Enregistrer le dessin',
+        'Zeichnung speichern',
+        'Guardar el dibujo',
+        '絵を保存',
+      ),
+    );
   }
 
   /**
@@ -744,7 +755,7 @@
    */
   function askFromBubble() {
     const ask = room.lesson?.ask;
-    if (ask) void tw()?.assistant?.summon?.(context.t(ask.en, ask.fr));
+    if (ask) void tw()?.assistant?.summon?.(context.t(ask.en, ask.fr, ask.de, ask.es, ask.ja));
   }
 
   /**
@@ -954,7 +965,7 @@
   <canvas
     bind:this={canvas}
     style:width={guideAside ? `calc(100% - ${GUIDE_COLUMN}px)` : '100%'}
-    aria-label={context.t('The game', 'Le jeu')}
+    aria-label={context.t('The game', 'Le jeu', 'Das Spiel', 'El juego', 'ゲーム')}
   ></canvas>
 
   <div
@@ -966,7 +977,7 @@
   >
     <div class="room-title" class:shown={titleShown} aria-live="polite">
       <span class="room-number">{roomIndex + 1}</span>
-      {context.t(room.title.en, room.title.fr)}
+      {context.t(room.title.en, room.title.fr, room.title.de, room.title.es, room.title.ja)}
     </div>
 
     {#if announcement && screen === 'playing'}
@@ -975,6 +986,9 @@
           {context.t(
             'Ladies and gentlemen... please welcome...',
             'Mesdames et messieurs... veuillez accueillir...',
+            'Meine Damen und Herren... bitte begrüßen Sie...',
+            'Damas y caballeros... demos la bienvenida a...',
+            'レディース・アンド・ジェントルメン...お迎えしましょう...',
           )}
         </small>
         <strong>{announcement}</strong>
@@ -993,23 +1007,40 @@
         style:--tail="{tailShift}px"
         role="status"
       >
-        <RichText text={context.t(sign.text.en, sign.text.fr)} />
+        <RichText
+          text={context.t(sign.text.en, sign.text.fr, sign.text.de, sign.text.es, sign.text.ja)}
+        />
         {#if sign.offersDrawing}
           <button class="speech-copy" type="button" onclick={saveFromBubble}>
             {drawingFile.saved
-              ? context.t('Saved!', 'Enregistré !')
-              : context.t('Save the drawing', 'Enregistrer le dessin')}
+              ? context.t('Saved!', 'Enregistré !', 'Gespeichert!', '¡Guardado!', '保存しました！')
+              : context.t(
+                  'Save the drawing',
+                  'Enregistrer le dessin',
+                  'Zeichnung speichern',
+                  'Guardar el dibujo',
+                  '絵を保存',
+                )}
           </button>
           {#if drawingFile.saved}
             <small class="speech-note">
               {context.t(
                 'Now give that file to the Assistant: its paperclip button, by the message box.',
                 'Donnez maintenant ce fichier à l’Assistant : son bouton trombone, près de la zone de message.',
+                'Gib diese Datei jetzt dem Assistenten: mit seinem Büroklammer-Knopf neben dem Nachrichtenfeld.',
+                'Ahora dale ese archivo al Asistente con el botón del clip, junto al cuadro de mensaje.',
+                'では、そのファイルをアシスタントに渡してください：メッセージ欄の横にあるクリップのボタンです。',
               )}
             </small>
             {#if canShowSavedDrawing()}
               <button class="speech-copy" type="button" onclick={showSavedDrawing}>
-                {context.t('Show in folder', 'Afficher dans le dossier')}
+                {context.t(
+                  'Show in folder',
+                  'Afficher dans le dossier',
+                  'Im Ordner anzeigen',
+                  'Mostrar en la carpeta',
+                  'フォルダーで表示',
+                )}
               </button>
             {/if}
           {:else if drawingFile.failed}
@@ -1017,13 +1048,22 @@
               {context.t(
                 'The drawing could not be saved here - describe the outfit in words instead.',
                 'Le dessin n’a pas pu être enregistré ici - décrivez plutôt la tenue avec des mots.',
+                'Die Zeichnung konnte hier nicht gespeichert werden - beschreib das Outfit stattdessen in Worten.',
+                'El dibujo no se pudo guardar aquí: describe el traje con palabras.',
+                'ここでは絵を保存できませんでした：代わりに衣装を言葉で説明してください。',
               )}
             </small>
           {/if}
         {/if}
         {#if sign.offersAsk && room.lesson?.ask && tw()?.assistant?.summon}
           <button class="speech-ask" type="button" onclick={askFromBubble}>
-            {context.t(room.lesson.ask.en, room.lesson.ask.fr)}
+            {context.t(
+              room.lesson.ask.en,
+              room.lesson.ask.fr,
+              room.lesson.ask.de,
+              room.lesson.ask.es,
+              room.lesson.ask.ja,
+            )}
           </button>
         {/if}
       </div>
@@ -1100,8 +1140,14 @@
       <button
         class="corner-button icon-only"
         type="button"
-        aria-label={context.t('Menu', 'Menu')}
-        title={context.t('Menu (Esc)', 'Menu (Échap)')}
+        aria-label={context.t('Menu', 'Menu', 'Menü', 'Menú', 'メニュー')}
+        title={context.t(
+          'Menu (Esc)',
+          'Menu (Échap)',
+          'Menü (Esc)',
+          'Menú (Esc)',
+          'メニュー（Esc）',
+        )}
         onclick={backToTitle}
       >
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -1122,7 +1168,7 @@
           <rect x="1" y="9" width="6" height="6" rx="1.5" />
           <rect x="9" y="9" width="6" height="6" rx="1.5" />
         </svg>
-        {context.t('Rooms', 'Salles')}
+        {context.t('Rooms', 'Salles', 'Räume', 'Salas', '部屋一覧')}
       </button>
     </div>
   {/if}

@@ -1,7 +1,8 @@
 //==============================================================================
 // heroName.ts - the hero's name, as the player asked the Assistant to remember
 // it: the "Hero name:" line of the app's instructions (AGENTS.md, section "The
-// player"). Room 14's sound engineer announces the hero by it.
+// player"), or the same line in the player's language if the Assistant wrote
+// it so. Room 14's sound engineer announces the hero by it.
 //
 // AGENTS.md is read in the app folder - the folder the Assistant edits and the
 // Assistant's Settings > Instructions save to: TWEAKABLE_APP_SOURCE_DIR, set by
@@ -28,32 +29,50 @@ function appDir(): string {
 }
 
 /**
- * "Hero name: Dottie", "- **Hero's name:** Dottie", "* hero name = Dottie"...
- * and the French an Assistant may write when asked in French: "Nom de l'héroïne
- * : Dottie", "Nom du héros : Dottie".
+ * The words a "Hero name:" line starts with, as an Assistant may write them in
+ * the player's language: "Hero name", "Hero's name"; "Nom de l'héroïne", "Nom
+ * du héros"; "Name der Heldin", "Name des Helden", "Heldenname"; "Nombre de la
+ * heroína", "Nombre del héroe"; "主人公の名前", "ヒロインの名前".
  */
-const LINE = [
-  /^[\s>*_-]*hero(?:['’]s)?\s+name[*_\s]*[:=][*_\s]*(.*)$/im,
-  /^[\s>*_-]*nom\s+(?:de\s+(?:mon\s+|l['’]\s*)?|du\s+)h[ée]ro(?:ïne|ine|s)?[*_\s]*:[*_\s]*(.*)$/im,
+const LABELS = [
+  String.raw`hero(?:['’]s)?\s+name`,
+  String.raw`nom\s+(?:de\s+(?:mon\s+|l['’]\s*)?|du\s+)h[ée]ro(?:ïne|ine|s)?`,
+  String.raw`name\s+(?:der|des|meiner|meines)\s+held(?:in|en)?|held(?:en|innen)name`,
+  String.raw`nombre\s+(?:de\s+(?:la\s+|mi\s+)?|del\s+)h[ée]ro(?:e|[íi]na)`,
+  String.raw`(?:主人公|ヒーロー|ヒロイン)(?:の名前|名)`,
 ];
+
+/**
+ * A "Hero name:" line, the name after its colon or equals sign, ASCII or
+ * full-width: "- **Hero's name:** Dottie", "Nom du héros : Léo",
+ * "主人公の名前：ドッティ"...
+ */
+const LINE = new RegExp(
+  String.raw`^[\s>*_-]*(?:${LABELS.join('|')})[*_ \t\u3000]*[:=：＝][*_ \t\u3000]*(.*)$`,
+  'gim',
+);
+
+/**
+ * What a line with no name yet holds instead: "(none yet)", "none", "aucun",
+ * "keiner", "noch keiner", "ninguno", "todavía no", "なし", "未定", "まだ"...
+ */
+const NO_NAME =
+  /^(?:[(（].*[)）]$|(?:none|not\s+yet|aucune?|rien|pas\s+encore|(?:noch\s+)?kein(?:e|er)?|ninguno|ninguna|todavía|aún)\b|なし|無し|未定|まだ)/i;
 
 /**
  * The name on the "Hero name:" line of `text` (AGENTS.md), cleaned up: no
  * Markdown marks or quotes around it, cut to HERO_NAME_MAX characters. Null
- * when there is no such line, or it holds no name yet ("(none yet)", empty).
+ * when there is no such line, or none holds a name yet ("(none yet)", empty).
  */
 export function parseHeroName(text: string): string | null {
-  for (const re of LINE) {
-    const m = re.exec(text);
-    if (!m) continue;
-    let name = (m[1] ?? '')
+  for (const m of text.matchAll(LINE)) {
+    const name = m[1]
       .replace(/[*_`]/g, '')
       .trim()
-      .replace(/^["'“”«»‘’\s]+|["'“”«»‘’\s.]+$/g, '')
+      .replace(/^["'“”„«»‘’「『\s]+|["'“”„«»‘’」』\s.。]+$/g, '')
       .replace(/\s+/g, ' ');
-    if (!name || /^\(.*\)$/.test(name) || /^(none|aucun|rien)\b/i.test(name)) return null;
-    name = [...name].slice(0, HERO_NAME_MAX).join('').trim();
-    return name || null;
+    if (!name || NO_NAME.test(name)) continue;
+    return [...name].slice(0, HERO_NAME_MAX).join('').trim();
   }
   return null;
 }

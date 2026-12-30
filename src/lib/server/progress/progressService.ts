@@ -197,18 +197,50 @@ export async function saveProgress(
 ): Promise<Progress> {
   const { finished: finishedRoom, look: entryLook } = update;
   if (!isRoomId(room)) {
-    throw new Error(context.t('Unknown room.', 'Salle inconnue.'));
+    throw new Error(
+      context.t(
+        'Unknown room.',
+        'Salle inconnue.',
+        'Unbekannter Raum.',
+        'Sala desconocida.',
+        '不明な部屋です。',
+      ),
+    );
   }
   if (finishedRoom !== undefined && finishedRoom !== null && !isRoomId(finishedRoom)) {
-    throw new Error(context.t('Unknown finished room.', 'Salle terminée inconnue.'));
+    throw new Error(
+      context.t(
+        'Unknown finished room.',
+        'Salle terminée inconnue.',
+        'Unbekannter geschaffter Raum.',
+        'Sala superada desconocida.',
+        '不明なクリア済みの部屋です。',
+      ),
+    );
   }
   const look = entryLook === undefined || entryLook === null ? null : asHeroPicture(entryLook);
   if (entryLook !== undefined && entryLook !== null && !look) {
-    throw new Error(context.t('Unknown look.', 'Apparence inconnue.'));
+    throw new Error(
+      context.t(
+        'Unknown look.',
+        'Apparence inconnue.',
+        'Unbekannter Look.',
+        'Look desconocido.',
+        '不明な見た目です。',
+      ),
+    );
   }
   const spot = update.spot === undefined || update.spot === null ? null : asSpot(update.spot, room);
   if (update.spot !== undefined && update.spot !== null && !spot) {
-    throw new Error(context.t('Unknown spot.', 'Position inconnue.'));
+    throw new Error(
+      context.t(
+        'Unknown spot.',
+        'Position inconnue.',
+        'Unbekannte Stelle.',
+        'Lugar desconocido.',
+        '不明な位置です。',
+      ),
+    );
   }
   return runInTransaction(context, async (ctx) => {
     if (look) await upsertSetting(ctx, ENTRY_LOOK_KEY, JSON.stringify(look));

@@ -62,6 +62,7 @@
   //============================================================================
 
   import { getAppContext } from '$lib/common/context.svelte';
+  import { labelParts } from '$lib/common/i18n';
   import { canJumpOntoMark } from '$lib/game/engine';
   import type { Room, StepCheck, Text } from '$lib/game/rooms';
   import AssistantMark from './AssistantMark.svelte';
@@ -127,10 +128,16 @@
    * title: "Room #9 guide".
    */
   const guideTitle = $derived(
-    context.t(`Room #${roomNumber} guide`, `Guide de la salle n° ${roomNumber}`),
+    context.t(
+      `Room #${roomNumber} guide`,
+      `Guide de la salle n° ${roomNumber}`,
+      `Anleitung zu Raum ${roomNumber}`,
+      `Guía de la sala n.º ${roomNumber}`,
+      `部屋${roomNumber}のガイド`,
+    ),
   );
   const tw = () => (typeof window !== 'undefined' ? window.tweakable : undefined);
-  const t = (text: { en: string; fr: string }) => context.t(text.en, text.fr);
+  const t = (text: Text) => context.t(text.en, text.fr, text.de, text.es, text.ja);
 
   /**
    * A lesson's steps: how many are shown; one more than its steps = the request
@@ -243,6 +250,9 @@
       context.t(
         `The change in room ${roomNumber} did not get me through: `,
         `La modification de la salle ${roomNumber} ne m’a pas permis de passer : `,
+        `Die Änderung in Raum ${roomNumber} hat mich nicht durchgebracht: `,
+        `El cambio de la sala ${roomNumber} no me dejó pasar: `,
+        `部屋${roomNumber}の変更では先に進めませんでした：`,
       ),
     );
   }
@@ -256,7 +266,15 @@
   });
 
   function saveTheDrawing() {
-    void saveDrawing(context.t('Save the drawing', 'Enregistrer le dessin'));
+    void saveDrawing(
+      context.t(
+        'Save the drawing',
+        'Enregistrer le dessin',
+        'Zeichnung speichern',
+        'Guardar el dibujo',
+        '絵を保存',
+      ),
+    );
   }
 
   function openHistory() {
@@ -333,25 +351,43 @@
     <button
       class="camera"
       type="button"
-      title={context.t('Open the Assistant', 'Ouvrir l’Assistant')}
+      title={context.t(
+        'Open the Assistant',
+        'Ouvrir l’Assistant',
+        'Assistent öffnen',
+        'Abrir el Asistente',
+        'アシスタントを開く',
+      )}
       onclick={openAssistant}
     >
       {#if screenshot}
         {@render cameraIcon()}
-        {context.t('Screenshot', 'Capture')}
+        {context.t('Screenshot', 'Capture', 'Screenshot', 'Captura', 'スクリーンショット')}
       {:else}
         {@render clipIcon()}
-        {context.t('Attach a file', 'Joindre un fichier')}
+        {context.t(
+          'Attach a file',
+          'Joindre un fichier',
+          'Datei anhängen',
+          'Adjuntar un archivo',
+          'ファイルを添付',
+        )}
       {/if}
     </button>
   {:else}
     <span class="camera">
       {#if screenshot}
         {@render cameraIcon()}
-        {context.t('Screenshot', 'Capture')}
+        {context.t('Screenshot', 'Capture', 'Screenshot', 'Captura', 'スクリーンショット')}
       {:else}
         {@render clipIcon()}
-        {context.t('Attach a file', 'Joindre un fichier')}
+        {context.t(
+          'Attach a file',
+          'Joindre un fichier',
+          'Datei anhängen',
+          'Adjuntar un archivo',
+          'ファイルを添付',
+        )}
       {/if}
     </span>
   {/if}
@@ -366,7 +402,7 @@
   -->
   {#if lesson?.screenshot || lesson?.picture}
     <div class="shot first">
-      <span>{context.t('First:', 'D’abord :')}</span>
+      <span>{context.t('First:', 'D’abord :', 'Zuerst:', 'Primero:', 'まず：')}</span>
       {@render assistantChip(!!lesson.screenshot)}
       {#if lesson.screenshot}
         <p><RichText text={t(lesson.screenshot)} /></p>
@@ -374,11 +410,19 @@
         <p><RichText text={t(lesson.picture)} /></p>
         {#if drawingFile.saved}
           <p class="saved">
-            {context.t('Your file:', 'Votre fichier :')} <code>{drawingFile.saved}</code>
+            {#each labelParts(context.t('Your file: {file}', 'Votre fichier : {file}', 'Deine Datei: {file}', 'Tu archivo: {file}', 'ファイル：{file}')) as part, i (i)}{#if part.slot}<code
+                  >{drawingFile.saved}</code
+                >{:else}{part.text}{/if}{/each}
           </p>
           {#if canShowSavedDrawing()}
             <button class="tick" type="button" onclick={showSavedDrawing}>
-              {context.t('Show in folder', 'Afficher dans le dossier')}
+              {context.t(
+                'Show in folder',
+                'Afficher dans le dossier',
+                'Im Ordner anzeigen',
+                'Mostrar en la carpeta',
+                'フォルダーで表示',
+              )}
             </button>
           {/if}
         {/if}
@@ -389,6 +433,9 @@
         text={context.t(
           'Then, write your request to the Assistant and press `Send`. Or start from this one:',
           'Ensuite, écrivez votre demande à l’Assistant et appuyez sur `Envoyer`. Ou partez de celle-ci :',
+          'Schreib dann deine Bitte an den Assistenten und drück `Senden`. Oder fang mit dieser an:',
+          'Luego, escribe tu petición al Asistente y pulsa `Enviar`. O empieza con esta:',
+          '次に、アシスタントへの依頼を書いて`送信`を押してください。または、この例から始めてください：',
         )}
       /></span
     >
@@ -399,7 +446,13 @@
       {#if tw()?.assistant?.summon}
         <button class="action" type="button" disabled={asked} onclick={() => askForMe(request)}>
           <span class="mark" aria-hidden="true"><AssistantMark /></span>
-          {context.t('Ask for me', 'Demander pour moi')}
+          {context.t(
+            'Ask for me',
+            'Demander pour moi',
+            'Für mich fragen',
+            'Pedirlo por mí',
+            '代わりに頼む',
+          )}
         </button>
       {/if}
     </span>
@@ -410,6 +463,9 @@
         text={context.t(
           'It goes in the Assistant’s message box: you press `Send`.',
           'Cela va dans la zone de message de l’Assistant : c’est vous qui appuyez sur `Envoyer`.',
+          'Sie landet im Nachrichtenfeld des Assistenten: Du drückst `Senden`.',
+          'Se escribe en el cuadro de mensaje del Asistente: tú pulsas `Enviar`.',
+          'これはアシスタントのメッセージ欄に入ります：`送信`を押すのはあなたです。',
         )}
       />
     </small>
@@ -418,6 +474,9 @@
     {context.t(
       'AI models make mistakes sometimes, even the best ones. If the change does not work, tell the Assistant what went wrong, in your own words ("the stairs cover the tree, fix that"): it corrects it.',
       'Les modèles d’IA se trompent parfois, même les meilleurs. Si la modification ne marche pas, dites à l’Assistant ce qui ne va pas, avec vos mots (« l’escalier cache l’arbre, corrige ça ») : il la corrige.',
+      'KI-Modelle machen manchmal Fehler, selbst die besten. Wenn die Änderung nicht funktioniert, sag dem Assistenten mit deinen eigenen Worten, was schiefgelaufen ist („die Treppe verdeckt den Baum, behebe das“): Er korrigiert es.',
+      'Los modelos de IA a veces se equivocan, incluso los mejores. Si el cambio no funciona, dile al Asistente qué salió mal, con tus propias palabras (“las escaleras tapan el árbol, arréglalo”): lo corrige.',
+      'AIモデルは、最高のものでも、ときどき間違えます。変更がうまくいかないときは、何がおかしいのかを自分の言葉でアシスタントに伝えてください（「階段が木に重なっているので直して」）：アシスタントが修正します。',
     )}
   </small>
   {#if lesson?.instructions}
@@ -428,7 +487,13 @@
       {#if tw()?.assistant?.openSettings}
         <button class="action" type="button" onclick={openInstructions}>
           <span class="mark" aria-hidden="true"><AssistantMark /></span>
-          {context.t('Open the instructions', 'Ouvrir les instructions')}
+          {context.t(
+            'Open the instructions',
+            'Ouvrir les instructions',
+            'Anweisungen öffnen',
+            'Abrir las instrucciones',
+            '指示を開く',
+          )}
         </button>
       {/if}
     </div>
@@ -447,11 +512,20 @@
         alt={context.t(
           'The costume designer’s drawing of the stage outfit',
           'Le dessin de la tenue de scène par la costumière',
+          'Die Zeichnung der Kostümbildnerin vom Bühnenoutfit',
+          'El dibujo del traje de escena de la diseñadora de vestuario',
+          '衣装デザイナーが描いたステージ衣装の絵',
         )}
       />
     {/if}
     <button class="action" type="button" onclick={saveTheDrawing}>
-      {context.t('Save the drawing', 'Enregistrer le dessin')}
+      {context.t(
+        'Save the drawing',
+        'Enregistrer le dessin',
+        'Zeichnung speichern',
+        'Guardar el dibujo',
+        '絵を保存',
+      )}
     </button>
   </span>
   {#if drawingFile.failed}
@@ -459,6 +533,9 @@
       {context.t(
         'The drawing could not be saved here - describe the outfit in words instead.',
         'Le dessin n’a pas pu être enregistré ici - décrivez plutôt la tenue avec des mots.',
+        'Die Zeichnung konnte hier nicht gespeichert werden - beschreib das Outfit stattdessen in Worten.',
+        'El dibujo no se pudo guardar aquí: describe el traje con palabras.',
+        'ここでは絵を保存できませんでした：代わりに衣装を言葉で説明してください。',
       )}
     </small>
   {/if}
@@ -473,7 +550,15 @@
       onclick={() => onOpen(true)}
     >
       <span class="bulb" aria-hidden="true">?</span>
-      {stillStuck ? context.t('Still stuck?', 'Toujours bloqué ?') : guideTitle}
+      {stillStuck
+        ? context.t(
+            'Still stuck?',
+            'Toujours bloqué ?',
+            'Kommst du nicht weiter?',
+            '¿Sigues sin poder pasar?',
+            'まだ先に進めませんか？',
+          )
+        : guideTitle}
     </button>
   {:else}
     <div class="card">
@@ -482,13 +567,27 @@
         <button
           class="close"
           type="button"
-          aria-label={context.t('Close the room guide', 'Fermer le guide de la salle')}
+          aria-label={context.t(
+            'Close the room guide',
+            'Fermer le guide de la salle',
+            'Anleitung schließen',
+            'Cerrar la guía de la sala',
+            '部屋のガイドを閉じる',
+          )}
           onclick={() => onOpen(false)}>×</button
         >
       </div>
 
       <p class="learn">
-        <span>{context.t('What you learn here', 'Ce que vous apprenez ici')}</span>
+        <span
+          >{context.t(
+            'What you learn here',
+            'Ce que vous apprenez ici',
+            'Was du hier lernst',
+            'Lo que aprendes aquí',
+            'ここで学ぶこと',
+          )}</span
+        >
         <RichText text={t(room.learn)} />
       </p>
 
@@ -503,21 +602,43 @@
                 {/if}
                 <RichText text={t(stepText(i))} />
                 {#if step.optional && !isDone(i)}
-                  <span class="optional">{context.t('(optional)', '(facultatif)')}</span>
+                  <span class="optional"
+                    >{context.t(
+                      '(optional)',
+                      '(facultatif)',
+                      '(optional)',
+                      '(opcional)',
+                      '（任意）',
+                    )}</span
+                  >
                 {/if}
                 {#if isDone(i)}
-                  <span class="sr-only">{context.t('(done)', '(fait)')}</span>
+                  <span class="sr-only"
+                    >{context.t('(done)', '(fait)', '(erledigt)', '(hecho)', '（完了）')}</span
+                  >
                 {/if}
                 {#if step.action === 'edit-mode' && actionShown(i) && tw()?.assistant?.openSettings}
                   <button class="action" type="button" onclick={openMalleability}>
                     <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                    {context.t('Open Malleability', 'Ouvrir Malléabilité')}
+                    {context.t(
+                      'Open Malleability',
+                      'Ouvrir Malléabilité',
+                      'Formbarkeit öffnen',
+                      'Abrir Maleabilidad',
+                      '可変性を開く',
+                    )}
                   </button>
                 {/if}
                 {#if step.action === 'connect' && actionShown(i) && tw()?.assistant?.openSettings}
                   <button class="action" type="button" onclick={connectAi}>
                     <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                    {context.t('Connect an AI', 'Connecter une IA')}
+                    {context.t(
+                      'Connect an AI',
+                      'Connecter une IA',
+                      'KI verbinden',
+                      'Conectar una IA',
+                      'AIを接続',
+                    )}
                   </button>
                 {/if}
                 {#if step.action === 'containment' && actionShown(i)}
@@ -526,7 +647,13 @@
                     {#if tw()?.assistant?.openSettings}
                       <button class="action" type="button" onclick={openContainment}>
                         <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                        {context.t('Open Containment', 'Ouvrir Confinement')}
+                        {context.t(
+                          'Open Containment',
+                          'Ouvrir Confinement',
+                          'Isolierung öffnen',
+                          'Abrir Aislamiento',
+                          '隔離を開く',
+                        )}
                       </button>
                     {/if}
                   </span>
@@ -543,7 +670,13 @@
                     {#if tw()?.assistant?.summon}
                       <button class="action" type="button" disabled={asked} onclick={askFollowUp}>
                         <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                        {context.t('Ask for me', 'Demander pour moi')}
+                        {context.t(
+                          'Ask for me',
+                          'Demander pour moi',
+                          'Für mich fragen',
+                          'Pedirlo por mí',
+                          '代わりに頼む',
+                        )}
                       </button>
                     {/if}
                   </span>
@@ -557,6 +690,9 @@
                         {context.t(
                           'Open the Changes history',
                           'Ouvrir l’Historique des modifications',
+                          'Änderungsverlauf öffnen',
+                          'Abrir el Historial de cambios',
+                          '変更履歴を開く',
                         )}
                       </button>
                     {/if}
@@ -567,20 +703,30 @@
                     >{/if}
                   {#if tw()?.review?.open}
                     <button class="action" type="button" onclick={review}>
-                      {context.t('Review the changes', 'Voir les modifications')}
+                      {context.t(
+                        'Review the changes',
+                        'Voir les modifications',
+                        'Änderungen prüfen',
+                        'Revisar los cambios',
+                        '変更を確認',
+                      )}
                     </button>
                   {/if}
                 {/if}
                 {#if step.note}
                   <span class="note">
-                    <span class="note-label">{context.t('Important', 'Important')}</span>
+                    <span class="note-label"
+                      >{context.t('Important', 'Important', 'Wichtig', 'Importante', '重要')}</span
+                    >
                     <RichText text={t(step.note)} />
                   </span>
                 {/if}
                 <!-- After the step's own buttons: the player does them, then ticks. -->
                 {#if !isDone(i) && !step.check}
                   <button class="tick" type="button" onclick={() => (ticked = [...ticked, i])}>
-                    {step.icon ? context.t('Found it', 'Trouvé') : context.t('Done', 'Fait')}
+                    {step.icon
+                      ? context.t('Found it', 'Trouvé', 'Gefunden', 'Lo encontré', '見つけた')
+                      : context.t('Done', 'Fait', 'Fertig', 'Listo', '完了')}
                   </button>
                 {/if}
               </span>
@@ -597,20 +743,35 @@
                 text={lesson.review
                   ? t(lesson.review)
                   : context.t(
-                      'The Assistant changed the game. Look at what changed, then press `Apply`: the room comes back with your change.',
+                      'The Assistant changed the game. Look at what changed, then press `Apply changes`: the room comes back with your change.',
                       'L’Assistant a modifié le jeu. Regardez ce qui a changé, puis appuyez sur `Appliquer` : la salle revient avec votre modification.',
+                      'Der Assistent hat das Spiel geändert. Sieh dir an, was sich geändert hat, und drück dann `Übernehmen`: Der Raum kommt mit deiner Änderung zurück.',
+                      'El Asistente cambió el juego. Mira qué cambió y luego pulsa `Aplicar cambios`: la sala vuelve con tu cambio.',
+                      'アシスタントがゲームを変更しました。変更内容を確認してから`変更を適用`を押してください：変更が反映された部屋に戻ります。',
                     )}
               />
             </p>
             {#if tw()?.review?.open}
               <button class="action" type="button" onclick={review}>
-                {context.t('Review the changes', 'Voir les modifications')}
+                {context.t(
+                  'Review the changes',
+                  'Voir les modifications',
+                  'Änderungen prüfen',
+                  'Revisar los cambios',
+                  '変更を確認',
+                )}
               </button>
             {/if}
           </div>
         {:else if busy}
           <p class="step working" role="status">
-            {context.t('The Assistant is working on it...', 'L’Assistant y travaille...')}
+            {context.t(
+              'The Assistant is working on it...',
+              'L’Assistant y travaille...',
+              'Der Assistent arbeitet daran...',
+              'El Asistente está en ello...',
+              'アシスタントが作業しています...',
+            )}
           </p>
         {/if}
 
@@ -620,7 +781,13 @@
             {#if tw()?.assistant?.openSettings}
               <button class="action" type="button" onclick={openHistory}>
                 <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                {context.t('Open the Changes history', 'Ouvrir l’Historique des modifications')}
+                {context.t(
+                  'Open the Changes history',
+                  'Ouvrir l’Historique des modifications',
+                  'Änderungsverlauf öffnen',
+                  'Abrir el Historial de cambios',
+                  '変更履歴を開く',
+                )}
               </button>
             {/if}
           </div>
@@ -631,7 +798,13 @@
             {#if tw()?.assistant?.summon}
               <button class="action" type="button" onclick={askFollowUp}>
                 <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                {context.t('Ask for me', 'Demander pour moi')}
+                {context.t(
+                  'Ask for me',
+                  'Demander pour moi',
+                  'Für mich fragen',
+                  'Pedirlo por mí',
+                  '代わりに頼む',
+                )}
               </button>
             {/if}
           </div>
@@ -641,12 +814,21 @@
               {context.t(
                 'Still stuck after the change? AI models make mistakes sometimes, even the best ones. Tell the Assistant what you see, in your own words: it will fix its change.',
                 'Toujours bloqué après la modification ? Les modèles d’IA se trompent parfois, même les meilleurs. Dites à l’Assistant ce que vous voyez, avec vos mots : il corrigera sa modification.',
+                'Kommst du trotz der Änderung immer noch nicht weiter? KI-Modelle machen manchmal Fehler, selbst die besten. Sag dem Assistenten mit deinen eigenen Worten, was du siehst: Er bessert seine Änderung nach.',
+                '¿Sigues sin poder pasar después del cambio? Los modelos de IA a veces se equivocan, incluso los mejores. Dile al Asistente lo que ves, con tus propias palabras: arreglará su cambio.',
+                '変更のあとも先に進めませんか？AIモデルは、最高のものでもときどき間違えます。見えていることを自分の言葉でアシスタントに伝えてください：変更を直してくれます。',
               )}
             </p>
             {#if tw()?.assistant?.summon}
               <button class="action" type="button" onclick={tellWhatWentWrong}>
                 <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                {context.t('Tell the Assistant', 'Le dire à l’Assistant')}
+                {context.t(
+                  'Tell the Assistant',
+                  'Le dire à l’Assistant',
+                  'Dem Assistenten sagen',
+                  'Decírselo al Asistente',
+                  'アシスタントに伝える',
+                )}
               </button>
             {/if}
           </div>
@@ -658,11 +840,20 @@
               {context.t(
                 'First, the Assistant needs an AI to change the game.',
                 'D’abord, l’Assistant a besoin d’une IA pour modifier le jeu.',
+                'Zuerst braucht der Assistent eine KI, um das Spiel zu ändern.',
+                'Primero, el Asistente necesita una IA para cambiar el juego.',
+                'まず、アシスタントがゲームを変更するにはAIが必要です。',
               )}
             </p>
             <button class="action" type="button" onclick={connectAi}>
               <span class="mark" aria-hidden="true"><AssistantMark /></span>
-              {context.t('Connect an AI', 'Connecter une IA')}
+              {context.t(
+                'Connect an AI',
+                'Connecter une IA',
+                'KI verbinden',
+                'Conectar una IA',
+                'AIを接続',
+              )}
             </button>
           </div>
         {/if}
@@ -674,7 +865,15 @@
             {/each}
             {#if showsAsk && lesson.ask}
               <li class="ask">
-                <span>{context.t('Ask it this way:', 'Demandez-le ainsi :')}</span>
+                <span
+                  >{context.t(
+                    'Ask it this way:',
+                    'Demandez-le ainsi :',
+                    'Frag zum Beispiel so:',
+                    'Pídeselo así:',
+                    'こう頼んでください：',
+                  )}</span
+                >
                 {@render askStep()}
               </li>
             {/if}
@@ -686,15 +885,30 @@
                       ? context.t(
                           'Then, in the `Changes history`:',
                           'Ensuite, dans l’`Historique des modifications` :',
+                          'Dann im `Änderungsverlauf`:',
+                          'Luego, en el `Historial de cambios`:',
+                          '次に、`変更履歴`で：',
                         )
-                      : context.t('Do it this way:', 'Faites-le ainsi :')}
+                      : context.t(
+                          'Do it this way:',
+                          'Faites-le ainsi :',
+                          'Mach es so:',
+                          'Hazlo así:',
+                          'こうしてください：',
+                        )}
                   />
                 </span>
                 <p class="request"><RichText text={t(lesson.history)} /></p>
                 {#if tw()?.assistant?.openSettings}
                   <button class="action" type="button" onclick={openHistory}>
                     <span class="mark" aria-hidden="true"><AssistantMark /></span>
-                    {context.t('Open the Changes history', 'Ouvrir l’Historique des modifications')}
+                    {context.t(
+                      'Open the Changes history',
+                      'Ouvrir l’Historique des modifications',
+                      'Änderungsverlauf öffnen',
+                      'Abrir el Historial de cambios',
+                      '変更履歴を開く',
+                    )}
                   </button>
                 {/if}
               </li>
@@ -703,7 +917,13 @@
 
           {#if !showsAsk}
             <button class="more" type="button" onclick={() => shown++}>
-              {context.t('Next step', 'Étape suivante')}
+              {context.t(
+                'Next step',
+                'Étape suivante',
+                'Nächster Schritt',
+                'Siguiente paso',
+                '次のステップ',
+              )}
             </button>
           {/if}
         {/if}
@@ -714,10 +934,16 @@
               ? context.t(
                   'Asking the Assistant to change the game is not cheating: that is Tweakable.',
                   'Demander à l’Assistant de modifier le jeu, ce n’est pas tricher : c’est Tweakable.',
+                  'Den Assistenten zu bitten, das Spiel zu ändern, ist kein Schummeln: Das ist Tweakable.',
+                  'Pedirle al Asistente que cambie el juego no es hacer trampa: eso es Tweakable.',
+                  'アシスタントにゲームの変更を頼むのはズルではありません：それがTweakableです。',
                 )
               : context.t(
                   'The `Changes history` belongs to you: no AI, no cost, every version of the app/game is kept.',
                   'L’`Historique des modifications` vous appartient : sans IA, sans frais, chaque version de l’application/du jeu est gardée.',
+                  'Der `Änderungsverlauf` gehört dir: ohne KI, ohne Kosten, jede Version der App / des Spiels bleibt erhalten.',
+                  'El `Historial de cambios` es tuyo: sin IA, gratis, se guarda cada versión de la app/del juego.',
+                  '`変更履歴`はあなたのものです：AIなし、コストなしで、アプリ/ゲームのすべてのバージョンが保存されています。',
                 )}
           />
         </p>

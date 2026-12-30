@@ -19,6 +19,9 @@ import type { Text } from '$lib/game/rooms';
 export const DOOR_SHUT_BY_POSTER: Text = {
   en: 'Shut. It will not open as long as the poster’s window is open.',
   fr: 'Fermée. Elle ne s’ouvrira pas tant que la fenêtre de l’affiche est ouverte.',
+  de: 'Zu. Sie geht nicht auf, solange das Fenster des Plakats offen ist.',
+  es: 'Cerrada. No se abrirá mientras la ventana del póster esté abierta.',
+  ja: '閉まっています。ポスターのウィンドウが開いている間は開きません。',
 };
 
 export const POSTER_WINDOW = {

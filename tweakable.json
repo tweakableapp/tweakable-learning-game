@@ -3,12 +3,12 @@
   "targetKit": {
     "slug": "tweakable-desktop",
     "majorVersion": "1",
-    "minVersion": "1.7"
+    "minVersion": "1.9"
   },
   "name": "Tweak Quest",
   "shortName": "Tweak Quest",
   "description": "Little game to learn Tweakable",
-  "version": "1.1.5",
+  "version": "1.2.8",
   "icon": "assets/taskbar-icon.png",
   "build": {
     "command": "npm run build"

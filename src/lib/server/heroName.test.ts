@@ -28,12 +28,33 @@ describe('parseHeroName', () => {
     expect(parseHeroName('- hero name:   Dottie  ')).toBe('Dottie');
     expect(parseHeroName('- Nom de l’héroïne : Zoé')).toBe('Zoé');
     expect(parseHeroName('- Nom du héros : Léo')).toBe('Léo');
+    expect(parseHeroName('Hero name：Dottie')).toBe('Dottie');
+  });
+
+  it("reads the line an Assistant wrote in the player's language", () => {
+    expect(parseHeroName('- Name der Heldin: Zoe')).toBe('Zoe');
+    expect(parseHeroName('- **Name des Helden:** „Leo“')).toBe('Leo');
+    expect(parseHeroName('Heldenname: Leo')).toBe('Leo');
+    expect(parseHeroName('- Nombre de la heroína: Lucía')).toBe('Lucía');
+    expect(parseHeroName('- Nombre del héroe: “Mateo”.')).toBe('Mateo');
+    expect(parseHeroName('主人公の名前：ドッティ')).toBe('ドッティ');
+    expect(parseHeroName('- ヒロインの名前：「さくら」。')).toBe('さくら');
+  });
+
+  it('skips a line with no name yet for the next one', () => {
+    expect(parseHeroName('Hero name: (none yet)\n主人公の名前：ドッティ')).toBe('ドッティ');
   });
 
   it('has no name before the player gives one', () => {
     expect(parseHeroName('- Hero name: (none yet)')).toBeNull();
     expect(parseHeroName('- Hero name:')).toBeNull();
     expect(parseHeroName('- Hero name: none')).toBeNull();
+    expect(parseHeroName('- Nom de l’héroïne : aucun')).toBeNull();
+    expect(parseHeroName('- Name der Heldin: noch keiner')).toBeNull();
+    expect(parseHeroName('- Nombre del héroe: todavía ninguno')).toBeNull();
+    expect(parseHeroName('主人公の名前：（まだありません）')).toBeNull();
+    expect(parseHeroName('主人公の名前：未定')).toBeNull();
+    expect(parseHeroName('- Hero name:\nNot a name')).toBeNull();
     expect(parseHeroName('# App instructions\n\nNothing about the hero.')).toBeNull();
   });
 

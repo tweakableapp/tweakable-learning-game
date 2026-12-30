@@ -64,6 +64,9 @@
           {context.t(
             'A little world that changes when you ask.',
             'Un petit monde qui change quand vous le demandez.',
+            'Eine kleine Welt, die sich ändert, wenn du darum bittest.',
+            'Un pequeño mundo que cambia cuando se lo pides.',
+            '頼めば変わる、小さな世界。',
           )}
         </p>
       </div>
@@ -73,26 +76,49 @@
       {context.t(
         'Tonight your band, The Spaggs, plays its big show - and you, its guitarist, are late! Some doors on the way will not open by playing alone: to get through, you will ask the Assistant to change the game itself - and you will learn how Tweakable works along the way.',
         'Ce soir, votre groupe, The Spaggs, donne son grand concert - et vous, sa guitariste, êtes en retard ! Certaines portes sur la route ne s’ouvriront pas en jouant seulement : pour passer, vous demanderez à l’Assistant de modifier le jeu lui-même - et vous apprendrez au passage comment fonctionne Tweakable.',
+        'Heute Abend spielt deine Band, The Spaggs, ihre große Show - und du, ihre Gitarristin, kommst zu spät! Manche Türen auf dem Weg gehen durch bloßes Spielen nicht auf: Um durchzukommen, bittest du den Assistenten, das Spiel selbst zu ändern - und lernst nebenbei, wie Tweakable funktioniert.',
+        'Esta noche tu banda, The Spaggs, da su gran concierto, ¡y tú, su guitarrista, llegas tarde! Algunas puertas del camino no se abrirán solo jugando: para pasar, le pedirás al Asistente que cambie el propio juego, y de paso aprenderás cómo funciona Tweakable.',
+        '今夜はあなたのバンド、The Spaggsの大事なライブです。なのに、ギタリストのあなたが遅刻しています！途中には、プレイするだけでは開かないドアがあります：通り抜けるには、アシスタントにゲームそのものを変えるよう頼むことになります。そうしながら、Tweakableの仕組みを学べます。',
       )}
     </p>
 
-    <ul class="controls" aria-label={context.t('Controls', 'Commandes')}>
+    <ul
+      class="controls"
+      aria-label={context.t('Controls', 'Commandes', 'Steuerung', 'Controles', '操作方法')}
+    >
       <li>
         <span class="keys"><kbd>←</kbd><kbd>→</kbd></span>
-        {context.t('Walk', 'Marcher')}
+        {context.t('Walk', 'Marcher', 'Gehen', 'Caminar', '歩く')}
       </li>
       <li>
-        <span class="keys"><kbd class="wide">{context.t('Space', 'Espace')}</kbd></span>
-        {context.t('Jump (hold it to jump higher)', 'Sauter (maintenir pour sauter plus haut)')}
+        <span class="keys"
+          ><kbd class="wide">{context.t('Space', 'Espace', 'Space', 'Space', 'Space')}</kbd></span
+        >
+        {context.t(
+          'Jump (hold it to jump higher)',
+          'Sauter (maintenir pour sauter plus haut)',
+          'Springen (gedrückt halten, um höher zu springen)',
+          'Saltar (mantenlo pulsado para saltar más alto)',
+          'ジャンプ（長押しで高くジャンプ）',
+        )}
       </li>
       <li>
         <span class="keys"><kbd>Esc</kbd></span>
-        {context.t('Back to this screen', 'Revenir à cet écran')}
+        {context.t(
+          'Back to this screen',
+          'Revenir à cet écran',
+          'Zurück zu diesem Bildschirm',
+          'Volver a esta pantalla',
+          'この画面に戻る',
+        )}
       </li>
       <li class="hint">
         {context.t(
           'Walk up to a sign to read it, and into a door to go on.',
           'Approchez-vous d’un panneau pour le lire, et entrez dans une porte pour continuer.',
+          'Geh zu einem Schild, um es zu lesen, und durch eine Tür, um weiterzukommen.',
+          'Acércate a un cartel para leerlo, y entra por una puerta para seguir.',
+          '看板に近づくと読めます。ドアに入ると先へ進めます。',
         )}
       </li>
     </ul>
@@ -100,24 +126,36 @@
     <div class="actions">
       {#if !canContinue}
         <button class="play" type="button" use:focusOnMount onclick={onStart}>
-          {context.t('Start', 'Commencer')}
+          {context.t('Start', 'Commencer', 'Starten', 'Empezar', 'スタート')}
         </button>
       {:else if !confirmingNew}
         <button class="play" type="button" use:focusOnMount onclick={onContinue}>
-          {context.t('Continue', 'Continuer')}
+          {context.t('Continue', 'Continuer', 'Weiter', 'Continuar', '続ける')}
         </button>
         <button class="secondary" type="button" onclick={() => (confirmingNew = true)}>
-          {context.t('New game', 'Nouvelle partie')}
+          {context.t('New game', 'Nouvelle partie', 'Neues Spiel', 'Nueva partida', 'ニューゲーム')}
         </button>
       {:else}
         <p class="confirm">
-          {context.t('Start over from the first room?', 'Recommencer depuis la première salle ?')}
+          {context.t(
+            'Start over from the first room?',
+            'Recommencer depuis la première salle ?',
+            'Vom ersten Raum an neu anfangen?',
+            '¿Empezar de nuevo desde la primera sala?',
+            '最初の部屋からやり直しますか？',
+          )}
         </p>
         <button class="play" type="button" use:focusOnMount onclick={onNewGame}>
-          {context.t('Start over', 'Recommencer')}
+          {context.t(
+            'Start over',
+            'Recommencer',
+            'Neu anfangen',
+            'Empezar de nuevo',
+            '最初からやり直す',
+          )}
         </button>
         <button class="secondary" type="button" onclick={() => (confirmingNew = false)}>
-          {context.t('Cancel', 'Annuler')}
+          {context.t('Cancel', 'Annuler', 'Abbrechen', 'Cancelar', 'キャンセル')}
         </button>
       {/if}
     </div>
@@ -129,9 +167,12 @@
           {context.t(
             'An AI is connected: the Assistant is ready to change the game.',
             'Une IA est connectée : l’Assistant est prêt à modifier le jeu.',
+            'Eine KI ist verbunden: Der Assistent ist bereit, das Spiel zu ändern.',
+            'Hay una IA conectada: el Asistente está listo para cambiar el juego.',
+            'AIが接続されています：アシスタントはゲームを変更する準備ができています。',
           )}
           <button class="ai-link quiet" type="button" onclick={changeAi}>
-            {context.t('Change the AI', 'Changer d’IA')}
+            {context.t('Change the AI', 'Changer d’IA', 'KI wechseln', 'Cambiar la IA', 'AIを変更')}
           </button>
         </p>
       {:else}
@@ -139,10 +180,19 @@
           {context.t(
             'The Assistant needs an AI to change the game.',
             'L’Assistant a besoin d’une IA pour modifier le jeu.',
+            'Der Assistent braucht eine KI, um das Spiel zu ändern.',
+            'El Asistente necesita una IA para cambiar el juego.',
+            'アシスタントがゲームを変更するには、AIが必要です。',
           )}
           <button class="ai-link" type="button" onclick={connectAi}>
             <span class="mark" aria-hidden="true"><AssistantMark /></span>
-            {context.t('Connect an AI', 'Connecter une IA')}
+            {context.t(
+              'Connect an AI',
+              'Connecter une IA',
+              'KI verbinden',
+              'Conectar una IA',
+              'AIを接続',
+            )}
           </button>
         </p>
       {/if}
@@ -151,18 +201,30 @@
       <span class="tip-icon" aria-hidden="true">!</span>
       <div>
         <p id="model-tip-title" class="tip-title">
-          {context.t('Your AI model matters', 'Le modèle d’IA compte')}
+          {context.t(
+            'Your AI model matters',
+            'Le modèle d’IA compte',
+            'Dein KI-Modell zählt',
+            'Tu modelo de IA importa',
+            'AIモデルが大切',
+          )}
         </p>
         <p>
           {context.t(
             'How well the Assistant changes the game depends on the AI model you choose: a more capable model makes fewer mistakes. Every model makes some: when a change is not right, tell the Assistant what is wrong, and it fixes it.',
             'La qualité des modifications dépend du modèle d’IA choisi : un modèle plus performant fait moins d’erreurs. Tous en font : quand une modification ne va pas, dites à l’Assistant ce qui ne va pas, et il la corrige.',
+            'Wie gut der Assistent das Spiel ändert, hängt vom KI-Modell ab, das du wählst: Ein fähigeres Modell macht weniger Fehler. Jedes Modell macht welche: Wenn eine Änderung nicht stimmt, sag dem Assistenten, was falsch ist, und er behebt es.',
+            'Lo bien que el Asistente cambia el juego depende del modelo de IA que elijas: un modelo más capaz se equivoca menos. Todos se equivocan alguna vez: cuando un cambio no está bien, dile al Asistente qué falla, y lo arregla.',
+            'アシスタントがどれだけうまくゲームを変更できるかは、選んだAIモデルによって決まります。高性能なモデルほどミスが少なくなります。どのモデルでもミスはあります。変更が正しくないときは、どこが違うのかをアシスタントに伝えてください。修正してくれます。',
           )}
         </p>
         <p class="tip-try">
           {context.t(
             'This game is also a good way to try a model out before you use it on your other Tweakable applications.',
             'Ce jeu est aussi un bon moyen d’essayer un modèle avant de l’utiliser dans vos autres applications Tweakable.',
+            'Dieses Spiel ist auch eine gute Möglichkeit, ein Modell auszuprobieren, bevor du es für deine anderen Tweakable-Apps verwendest.',
+            'Este juego también es una buena forma de probar un modelo antes de usarlo en tus otras apps de Tweakable.',
+            'このゲームは、ほかのTweakableアプリで使う前にモデルを試すのにも便利です。',
           )}
         </p>
       </div>

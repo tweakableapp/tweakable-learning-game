@@ -66,11 +66,17 @@
 >
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="room-picker-title">
     <div class="head">
-      <h2 id="room-picker-title">{context.t('Rooms', 'Salles')}</h2>
+      <h2 id="room-picker-title">{context.t('Rooms', 'Salles', 'Räume', 'Salas', '部屋一覧')}</h2>
       <button
         class="close"
         type="button"
-        aria-label={context.t('Close the rooms', 'Fermer les salles')}
+        aria-label={context.t(
+          'Close the rooms',
+          'Fermer les salles',
+          'Räume schließen',
+          'Cerrar las salas',
+          '部屋の一覧を閉じる',
+        )}
         onclick={onClose}>×</button
       >
     </div>
@@ -78,6 +84,9 @@
       {context.t(
         'Each room stands on its own: go to any of them, in any order.',
         'Chaque salle se joue seule : allez dans celle que vous voulez, dans l’ordre que vous voulez.',
+        'Jeder Raum steht für sich: Betritt sie in beliebiger Reihenfolge.',
+        'Cada sala es independiente: ve a la que quieras, en el orden que quieras.',
+        'どの部屋も独立しています：好きな部屋に、好きな順番で行けます。',
       )}
     </p>
     <ol class="rooms">
@@ -96,22 +105,51 @@
             <span class="number" aria-hidden="true">{i + 1}</span>
             <span class="text">
               <span class="title"
-                ><span class="sr-only">{context.t('Room', 'Salle')} {i + 1}: </span>{context.t(
-                  r.title.en,
-                  r.title.fr,
-                )}</span
+                ><span class="sr-only"
+                  >{context.t(
+                    `Room ${i + 1}: `,
+                    `Salle ${i + 1} : `,
+                    `Raum ${i + 1}: `,
+                    `Sala ${i + 1}: `,
+                    `部屋${i + 1}：`,
+                  )}</span
+                >{context.t(r.title.en, r.title.fr, r.title.de, r.title.es, r.title.ja)}</span
               >
               <span class="state">
                 {#if i === current}
-                  {context.t('You are here', 'Vous êtes ici')}
+                  {context.t(
+                    'You are here',
+                    'Vous êtes ici',
+                    'Du bist hier',
+                    'Estás aquí',
+                    '現在地',
+                  )}
                 {:else if done}
-                  {context.t('Finished', 'Terminée')}
+                  {context.t('Finished', 'Terminée', 'Geschafft', 'Superada', 'クリア済み')}
                 {:else if r.lesson?.history}
-                  {context.t('To solve in the Changes history', 'À résoudre dans l’Historique')}
+                  {context.t(
+                    'To solve in the Changes history',
+                    'À résoudre dans l’Historique',
+                    'Im Änderungsverlauf zu lösen',
+                    'Se resuelve en el Historial de cambios',
+                    '変更履歴で解決',
+                  )}
                 {:else if r.lesson}
-                  {context.t('To solve with the Assistant', 'À résoudre avec l’Assistant')}
+                  {context.t(
+                    'To solve with the Assistant',
+                    'À résoudre avec l’Assistant',
+                    'Mit dem Assistenten zu lösen',
+                    'Se resuelve con el Asistente',
+                    'アシスタントで解決',
+                  )}
                 {:else}
-                  {context.t('Warm-up', 'Échauffement')}
+                  {context.t(
+                    'Warm-up',
+                    'Échauffement',
+                    'Aufwärmen',
+                    'Calentamiento',
+                    'ウォーミングアップ',
+                  )}
                 {/if}
               </span>
             </span>

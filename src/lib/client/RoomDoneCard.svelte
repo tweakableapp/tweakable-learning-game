@@ -11,7 +11,7 @@
   //============================================================================
 
   import { getAppContext } from '$lib/common/context.svelte';
-  import type { Room } from '$lib/game/rooms';
+  import type { Room, Text } from '$lib/game/rooms';
   import RichText from './RichText.svelte';
   import './game-card.css';
 
@@ -25,7 +25,7 @@
   const { room, onContinue }: Props = $props();
 
   const context = getAppContext();
-  const t = (text: { en: string; fr: string }) => context.t(text.en, text.fr);
+  const t = (text: Text) => context.t(text.en, text.fr, text.de, text.es, text.ja);
   const tw = () => (typeof window !== 'undefined' ? window.tweakable : undefined);
 
   function openTip() {
@@ -77,7 +77,15 @@
   onkeydown={onKeyDown}
 >
   <div class="game-card">
-    <p class="game-card-badge">{context.t('Room finished', 'Salle terminée')}</p>
+    <p class="game-card-badge">
+      {context.t(
+        'Room finished',
+        'Salle terminée',
+        'Raum geschafft',
+        'Sala superada',
+        '部屋クリア',
+      )}
+    </p>
     <h2 id="room-done-title">{t(room.title)}</h2>
     {#if room.lesson}
       <p class="learned"><RichText text={t(room.lesson.learned)} /></p>
@@ -95,7 +103,7 @@
     {/if}
     <div class="game-card-actions">
       <button class="game-card-play" type="button" use:focusOnMount onclick={onPlay}>
-        {context.t('Continue', 'Continuer')}
+        {context.t('Continue', 'Continuer', 'Weiter', 'Continuar', '続ける')}
       </button>
     </div>
   </div>

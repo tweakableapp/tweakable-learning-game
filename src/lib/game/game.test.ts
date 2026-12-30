@@ -6,11 +6,32 @@
 
 import { describe, expect, it } from 'vitest';
 import { ALL_SPRITES, HERO_ID, HEROES } from './sprites';
-import { COLS, ROOMS, ROWS, terrainRows, type Room, type StepCheck } from './rooms';
+import { COLS, ROOMS, ROWS, terrainRows, type Room, type StepCheck, type Text } from './rooms';
 import { LOOK } from './looks';
 import { asHeroPicture, heroPicture, sameLook } from './hero-look';
+import { LANGS } from '../common/i18n';
 
 const COLOR_KEYS = new Set(Object.keys(LOOK.palette));
+
+/**
+ * The app's languages (LANGS), as the keys of a text.
+ */
+const TEXT_LANGS = LANGS as readonly (keyof Text)[];
+
+/**
+ * `text` is written in every language of the app, none empty.
+ */
+function expectWritten(text: Text | undefined, what: string) {
+  for (const lang of TEXT_LANGS) expect(text?.[lang]?.trim(), `${what} (${lang})`).toBeTruthy();
+}
+
+/**
+ * The bold words of `text` come in pairs of ** in every language (an odd count
+ * would leave the rest of the line in bold).
+ */
+function expectBoldPairs(text: Text) {
+  for (const lang of TEXT_LANGS) expect(text[lang].split('**').length % 2, text[lang]).toBe(1);
+}
 
 describe('sprites', () => {
   for (const [name, grid] of Object.entries(ALL_SPRITES)) {
@@ -70,7 +91,7 @@ describe('rooms', () => {
             `${t.is} at ${t.x},${t.y} is not inside ground or stone`,
           ).not.toContain(tiles[t.y][t.x]);
         }
-        if (t.is === 'sign') expect(t.text?.en && t.text?.fr, 'a sign has its text').toBeTruthy();
+        if (t.is === 'sign') expectWritten(t.text, 'a sign has its text');
       }
       // One way on: a door. It leads to a room of ROOMS - or, right after the
       // last one (no room there yet), to the "To be continued" card. The
@@ -90,7 +111,7 @@ describe('rooms', () => {
 
 describe('lessons', () => {
   for (const room of ROOMS.filter((r) => r.lesson)) {
-    it(`${room.id} has steps (its own, or its hints), a request (or its Changes history step) and its finished card, in English and French`, () => {
+    it(`${room.id} has steps (its own, or its hints), a request (or its Changes history step) and its finished card, in every language`, () => {
       const lesson = room.lesson!;
       expect((lesson.hints?.length ?? 0) + (room.steps?.length ?? 0)).toBeGreaterThan(0);
       // A step that asks: the request it puts in the Assistant.
@@ -113,15 +134,10 @@ describe('lessons', () => {
         // A button goes with the section it opens.
         expect(!!lesson.tip.button).toBe(!!lesson.tip.section);
         if (lesson.tip.section) expect(lesson.tip.section).toMatch(/^[a-z]{1,32}$/);
-        // Its bold words come in pairs of ** (an odd count would leave the rest
-        // of the line in bold).
-        for (const text of [lesson.tip.text.en, lesson.tip.text.fr]) {
-          expect(text.split('**').length % 2, text).toBe(1);
-        }
+        expectBoldPairs(lesson.tip.text);
       }
       for (const text of [...(lesson.hints ?? []), lesson.learned, lesson.otherWays, ...optional]) {
-        expect(text.en.trim()).not.toBe('');
-        expect(text.fr.trim()).not.toBe('');
+        expectWritten(text, text.en);
       }
     });
   }
@@ -179,20 +195,11 @@ describe('the room guide', () => {
   };
   for (const room of ROOMS) {
     it(`${room.id} says what the player learns there, and its steps are well formed`, () => {
-      expect(room.learn.en.trim()).not.toBe('');
-      expect(room.learn.fr.trim()).not.toBe('');
-      // Its bold words come in pairs of ** (an odd count would leave the rest
-      // of the line in bold).
-      for (const text of [room.learn.en, room.learn.fr]) {
-        expect(text.split('**').length % 2, text).toBe(1);
-      }
+      expectWritten(room.learn, 'what the player learns');
+      expectBoldPairs(room.learn);
       for (const step of room.steps ?? []) {
-        expect(step.text.en.trim()).not.toBe('');
-        expect(step.text.fr.trim()).not.toBe('');
-        if (step.note) {
-          expect(step.note.en.trim()).not.toBe('');
-          expect(step.note.fr.trim()).not.toBe('');
-        }
+        expectWritten(step.text, step.text.en);
+        if (step.note) expectWritten(step.note, step.note.en);
         if (step.check) {
           expect(Object.keys(NEEDS)).toContain(step.check);
           expect(NEEDS[step.check](room), `${step.check}: nothing in the room for it`).toBe(true);

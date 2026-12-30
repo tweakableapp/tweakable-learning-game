@@ -33,24 +33,44 @@
 <div class="poster" class:framed>
   {@render children?.()}
   <p class="kicker">
-    {context.t('Live tonight in the burrow!', 'En concert ce soir dans le terrier !')}
+    {context.t(
+      'Live tonight in the burrow!',
+      'En concert ce soir dans le terrier !',
+      'Heute Abend live im Bau!',
+      '¡Esta noche, en vivo en la madriguera!',
+      '今夜、巣穴でライブ！',
+    )}
   </p>
   <div class="stage">
     <PixelSprite
       grid={strumming}
       width="24cqmin"
-      label={context.t('The guitar girl', 'La fille à la guitare')}
+      label={context.t(
+        'The guitar girl',
+        'La fille à la guitare',
+        'Die Gitarristin',
+        'La chica de la guitarra',
+        'ギターの女の子',
+      )}
     />
     <h2 class="band">The Spaggs</h2>
     <PixelSprite
       grid={BASSIST}
       width="24cqmin"
       flip
-      label={context.t('The bassist', 'La bassiste')}
+      label={context.t('The bassist', 'La bassiste', 'Der Bassist', 'El bajista', 'ベーシスト')}
     />
   </div>
   <p class="album">Philosophy of the Worm</p>
-  <p class="tickets">{context.t('Tickets: ask a worm.', 'Billets : demandez à un ver.')}</p>
+  <p class="tickets">
+    {context.t(
+      'Tickets: ask a worm.',
+      'Billets : demandez à un ver.',
+      'Tickets: Frag einen Wurm.',
+      'Entradas: pregúntale a un gusano.',
+      'チケット：ミミズに聞いてください。',
+    )}
+  </p>
 </div>
 
 <style>

@@ -1,6 +1,6 @@
 {
   "name": "tweakable-learning-game",
-  "version": "1.1.5",
+  "version": "1.2.8",
   "private": true,
   "type": "module",
   "description": "Tweak Quest, a Tweakable app: a small 2D game the player finishes by asking the Tweakable Assistant to change it. A full-stack SvelteKit (adapter-node) app with its own Node backend + SQLite database (data.db) and its own Electron main process (electron/main.cjs), spawned and supervised by the Tweakable core.",
@@ -11,7 +11,7 @@
     "build": "svelte-kit sync && vite build --logLevel warn",
     "check": "svelte-kit sync && svelte-check",
     "preview": "vite preview",
-    "lint": "prettier --check . && eslint .",
+    "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "icons": "node scripts/make-icons.mjs",
     "test": "vitest run",
